@@ -1,14 +1,9 @@
 {
-    "level0": [
-        {
-            "conlang": "СЭ",
-            "english": "is/are/am/be",
-            "notes": "state/existence"
-        },
+    "referential operators": [
         {
             "conlang": "ZИ",
-            "english": "many/several",
-            "notes": "plural operator"
+            "english": "plural",
+            "notes": "plural"
         },
         {
             "conlang": "ΔА",
@@ -34,6 +29,11 @@
             "conlang": "СЭНА",
             "english": "she/her",
             "notes": "3rd person feminine"
+        },
+        {
+            "conlang": "ΛА",
+            "english": "we/us",
+            "notes": "1st person plural"
         },
         {
             "conlang": "ΨО",
@@ -66,9 +66,31 @@
             "notes": "distal location anchor"
         },
         {
-            "conlang": "ТЭ",
-            "english": "question",
-            "notes": "turns a statement into a question"
+            "conlang": "ЖЭ",
+            "english": "ongoing verb",
+            "notes": ""
+        },
+        {
+            "conlang": "НИ",
+            "english": "past verb",
+            "notes": ""
+        },
+        {
+            "conlang": "FИ",
+            "english": "future verb",
+            "notes": ""
+        },
+        {
+            "conlang": "РА",
+            "english": "ly/described as/described by",
+            "notes": "converts a root word into an adjective or adverb"
+        }
+    ],
+    "neutral operators": [
+        {
+            "conlang": "СЭ",
+            "english": "is/are/am/be",
+            "notes": "state/existence"
         },
         {
             "conlang": "ΞА",
@@ -89,6 +111,11 @@
             "conlang": "ВΣТ",
             "english": "when",
             "notes": "interrogative (time)"
+        },
+        {
+            "conlang": "КИΔ",
+            "english": "why",
+            "notes": ""
         },
         {
             "conlang": "ΛОС",
@@ -176,16 +203,6 @@
             "notes": ""
         },
         {
-            "conlang": "ВИΛ",
-            "english": "near",
-            "notes": ""
-        },
-        {
-            "conlang": "УԸА",
-            "english": "far",
-            "notes": ""
-        },
-        {
             "conlang": "ԷА",
             "english": "by",
             "notes": ""
@@ -193,16 +210,6 @@
         {
             "conlang": "WЭНТ",
             "english": "about",
-            "notes": ""
-        },
-        {
-            "conlang": "FΣ",
-            "english": "out of/made of",
-            "notes": ""
-        },
-        {
-            "conlang": "ИЬЭТ",
-            "english": "future/next",
             "notes": ""
         },
         {
@@ -226,31 +233,6 @@
             "notes": ""
         },
         {
-            "conlang": "ЖЭ",
-            "english": "continuous/ongoing",
-            "notes": ""
-        },
-        {
-            "conlang": "ΔУМА",
-            "english": "done/finished/complete",
-            "notes": ""
-        },
-        {
-            "conlang": "რАС",
-            "english": "necessary/imperative",
-            "notes": ""
-        },
-        {
-            "conlang": "ТЭНА",
-            "english": "can/may/allowed to",
-            "notes": ""
-        },
-        {
-            "conlang": "ЦАРАТ",
-            "english": "must/required",
-            "notes": ""
-        },
-        {
             "conlang": "ВИ",
             "english": "and",
             "notes": "conjunction (additive)"
@@ -259,11 +241,6 @@
             "conlang": "РИ",
             "english": "or",
             "notes": "conjunction (alternative)"
-        },
-        {
-            "conlang": "ВРУΨ",
-            "english": "however",
-            "notes": "conjunction (adversative)"
         },
         {
             "conlang": "ВО",
@@ -291,11 +268,6 @@
             "notes": "negation statement"
         },
         {
-            "conlang": "ΔАZА",
-            "english": "single",
-            "notes": "unitary quantifier"
-        },
-        {
             "conlang": "СИПА",
             "english": "some/partial",
             "notes": "partitive scope operator"
@@ -304,11 +276,6 @@
             "conlang": "РЭШ",
             "english": "all",
             "notes": "universal scope operator"
-        },
-        {
-            "conlang": "ТЕΛ",
-            "english": "none/null/nothing",
-            "notes": "null / zero operator"
         },
         {
             "conlang": "СИТ",
@@ -346,11 +313,6 @@
             "notes": "paucal quantifier"
         },
         {
-            "conlang": "UԸАТ",
-            "english": "most",
-            "notes": "majority scope"
-        },
-        {
             "conlang": "АЧА",
             "english": "more",
             "notes": "positive scalar operator"
@@ -386,21 +348,6 @@
             "notes": "threshold quantifier"
         },
         {
-            "conlang": "МИZЭН",
-            "english": "same",
-            "notes": ""
-        },
-        {
-            "conlang": "ЕРТ",
-            "english": "other",
-            "notes": "differentiation pointer"
-        },
-        {
-            "conlang": "ШТИΛ",
-            "english": "another",
-            "notes": "additive differentiation pointer"
-        },
-        {
             "conlang": "ВЭТЭ",
             "english": "for",
             "notes": ""
@@ -411,54 +358,14 @@
             "notes": ""
         },
         {
-            "conlang": "DИ",
-            "english": "will",
-            "notes": ""
-        },
-        {
-            "conlang": "БЮН",
-            "english": "would",
-            "notes": ""
-        },
-        {
             "conlang": "КА",
             "english": "have/has",
-            "notes": ""
-        },
-        {
-            "conlang": "ТУ",
-            "english": "position/location",
-            "notes": ""
-        },
-        {
-            "conlang": "УШУ",
-            "english": "now",
-            "notes": ""
-        },
-        {
-            "conlang": "НИ",
-            "english": "past",
-            "notes": ""
-        },
-        {
-            "conlang": "КИΔ",
-            "english": "why",
             "notes": ""
         },
         {
             "conlang": "ТА",
             "english": "not",
             "notes": ""
-        },
-        {
-            "conlang": "РА",
-            "english": "ly/described as/described by",
-            "notes": ""
-        },
-        {
-            "conlang": "ΛА",
-            "english": "we/us",
-            "notes": "1st person plural"
         }
     ],
     "level1": [
@@ -843,6 +750,11 @@
             "notes": ""
         },
         {
+            "conlang": "რАС",
+            "english": "necessary/imperative",
+            "notes": ""
+        },
+        {
             "conlang": "ЦՋТИГА",
             "english": "place",
             "notes": "a region or area"
@@ -1163,6 +1075,16 @@
             "notes": ""
         },
         {
+            "conlang": "ВИΛ",
+            "english": "near",
+            "notes": ""
+        },
+        {
+            "conlang": "УԸА",
+            "english": "far",
+            "notes": ""
+        },
+        {
             "conlang": "КАΨЕЬУ",
             "english": "page",
             "notes": "a paper page of a book"
@@ -1171,6 +1093,11 @@
             "conlang": "МЭЖΣН",
             "english": "country/nation",
             "notes": "a sovereign nation"
+        },
+        {
+            "conlang": "УШУ",
+            "english": "now",
+            "notes": ""
         },
         {
             "conlang": "РУШ",
@@ -1458,6 +1385,11 @@
             "notes": ""
         },
         {
+            "conlang": "ТЭНА",
+            "english": "can/may/allowed to",
+            "notes": ""
+        },
+        {
             "conlang": "МИКИ",
             "english": "fish",
             "notes": "the animal"
@@ -1623,6 +1555,11 @@
             "notes": ""
         },
         {
+            "conlang": "ТЕΛ",
+            "english": "none/null/nothing",
+            "notes": ""
+        },
+        {
             "conlang": "ΨРУВ",
             "english": "door",
             "notes": ""
@@ -1650,6 +1587,11 @@
         {
             "conlang": "КОFОНZ",
             "english": "category/class",
+            "notes": ""
+        },
+        {
+            "conlang": "ИЬЭТ",
+            "english": "future/next",
             "notes": ""
         },
         {
@@ -1716,6 +1658,11 @@
             "conlang": "НЭШНЭ",
             "english": "whole",
             "notes": ""
+        },
+        {
+            "conlang": "ΔАZА",
+            "english": "single",
+            "notes": "unitary quantifier"
         },
         {
             "conlang": "FАФ",
@@ -2268,6 +2215,11 @@
             "notes": ""
         },
         {
+            "conlang": "ЦАРАТ",
+            "english": "must/required",
+            "notes": ""
+        },
+        {
             "conlang": "ԸИΔЭС",
             "english": "equate/consider the same",
             "notes": ""
@@ -2326,6 +2278,11 @@
             "conlang": "რАЧК",
             "english": "language",
             "notes": "referring to a spoken and or written language used by a culture"
+        },
+        {
+            "conlang": "ЕРТ",
+            "english": "other",
+            "notes": "differentiation pointer"
         },
         {
             "conlang": "РЭԵΔ",
@@ -2428,6 +2385,11 @@
             "notes": ""
         },
         {
+            "conlang": "ШТИΛ",
+            "english": "another",
+            "notes": "additive differentiation pointer"
+        },
+        {
             "conlang": "ЖИВРЭС",
             "english": "include",
             "notes": ""
@@ -2500,6 +2462,11 @@
         {
             "conlang": "ВИШК",
             "english": "forest",
+            "notes": ""
+        },
+        {
+            "conlang": "МИZЭН",
+            "english": "same",
             "notes": ""
         },
         {
@@ -2610,6 +2577,11 @@
         {
             "conlang": "ИЩРЭ",
             "english": "happy/glad",
+            "notes": ""
+        },
+        {
+            "conlang": "ΔУМА",
+            "english": "done/finished/complete",
             "notes": ""
         },
         {
@@ -4391,6 +4363,26 @@
             "conlang": "РАТЭЖНОК",
             "english": "serious",
             "notes": ""
+        },
+        {
+            "conlang": "ТЭЧԸА",
+            "english": "position/location",
+            "notes": ""
+        },
+        {
+            "conlang": "ТЯԸО",
+            "english": "many/several/multiple",
+            "notes": ""
+        },
+        {
+            "conlang": "ХОТУ",
+            "english": "question",
+            "notes": ""
+        },
+        {
+            "conlang": "ΔΣԵЭ",
+            "english": "out of/made of",
+            "notes": ""
         }
     ],
     "level2+": [
@@ -4658,6 +4650,11 @@
             "conlang": "რАКТЬЭК",
             "english": "beat/strike/pummel",
             "notes": ""
+        },
+        {
+            "conlang": "ВРУΨ",
+            "english": "however",
+            "notes": "conjunction (adversative)"
         },
         {
             "conlang": "ПЭΛМЭΔΨ",
