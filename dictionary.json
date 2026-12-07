@@ -67,22 +67,22 @@
         },
         {
             "conlang": "ЖЭ",
-            "english": "ongoing verb",
-            "notes": ""
+            "english": "ing",
+            "notes": "present verb"
         },
         {
             "conlang": "НИ",
-            "english": "past verb",
-            "notes": ""
+            "english": "ed",
+            "notes": "past verb"
         },
         {
             "conlang": "FИ",
-            "english": "future verb",
-            "notes": ""
+            "english": "fu",
+            "notes": "future verb"
         },
         {
             "conlang": "РА",
-            "english": "ly/described as/described by",
+            "english": "ly",
             "notes": "converts a root word into an adjective or adverb"
         }
     ],
