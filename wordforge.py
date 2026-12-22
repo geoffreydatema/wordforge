@@ -106,9 +106,29 @@ def load_unicode_fonts():
                 for family in QFontDatabase.applicationFontFamilies(font_id):
                     families.add(family)
                     
+    discovered = ["Arial - Regular", "Arial - Bold"]
     for family in sorted(list(families)):
         for style in QFontDatabase.styles(family):
-            LOADED_UNICODE_FONTS.append(f"{family} - {style}")
+            discovered.append(f"{family} - {style}")
+
+    def font_sort_key(name):
+        lower = name.lower()
+        if "noto sans" in lower and "regular" in lower:
+            return (0, lower)
+        if "noto sans" in lower and "bold" in lower:
+            return (1, lower)
+        if "noto serif" in lower and "regular" in lower:
+            return (2, lower)
+        if "noto serif" in lower and "bold" in lower:
+            return (3, lower)
+        if lower == "arial - regular":
+            return (4, lower)
+        if lower == "arial - bold":
+            return (5, lower)
+        return (6, lower)
+
+    LOADED_UNICODE_FONTS.clear()
+    LOADED_UNICODE_FONTS.extend(sorted(discovered, key=font_sort_key))
 
 def get_shared_pixmap(char, font_dir, scale):
     """Returns the scaled pixmap, utilizing the in-memory caches."""
@@ -258,21 +278,6 @@ FONT_PROFILES = {
         "bitmap_offset_y": 0,
         "bitmap_base_char_spacing": 16
     },
-    "Shchezheskow Single Bold": {
-        "dir": "fonts/shchezheskow_single_bold",
-        "text_base_pt": 28,
-        "bitmap_base_scale": 0.15,
-        "line_height": 440,
-        "space_width": 100,
-        "advance_normal": 254,
-        "advance_square": 254,
-        "advance_wide": 254,
-        "advance_symbol": 254,
-        "padding": 15,
-        "bitmap_offset_x": 0,
-        "bitmap_offset_y": 0,
-        "bitmap_base_char_spacing": 16
-    },
     "Shchezheskow Single Regular": {
         "dir": "fonts/shchezheskow_single_regular",
         "text_base_pt": 28,
@@ -303,38 +308,8 @@ FONT_PROFILES = {
         "bitmap_offset_y": 0,
         "bitmap_base_char_spacing": 16
     },
-    "Shchezheskow Double Regular": {
-        "dir": "fonts/shchezheskow_double_regular",
-        "text_base_pt": 28,
-        "bitmap_base_scale": 0.15,
-        "line_height": 440,
-        "space_width": 100,
-        "advance_normal": 254,
-        "advance_square": 254,
-        "advance_wide": 254,
-        "advance_symbol": 254,
-        "padding": 15,
-        "bitmap_offset_x": 0,
-        "bitmap_offset_y": 0,
-        "bitmap_base_char_spacing": 16
-    },
     "Shchezheskow Triple Bold": {
         "dir": "fonts/shchezheskow_triple_bold",
-        "text_base_pt": 28,
-        "bitmap_base_scale": 0.15,
-        "line_height": 440,
-        "space_width": 100,
-        "advance_normal": 254,
-        "advance_square": 254,
-        "advance_wide": 254,
-        "advance_symbol": 254,
-        "padding": 15,
-        "bitmap_offset_x": 0,
-        "bitmap_offset_y": 0,
-        "bitmap_base_char_spacing": 16
-    },
-    "Shchezheskow Triple Regular": {
-        "dir": "fonts/shchezheskow_triple_regular",
         "text_base_pt": 28,
         "bitmap_base_scale": 0.15,
         "line_height": 440,
@@ -462,11 +437,10 @@ class BitmapRenderer(QWidget):
         cursor_y = PADDING_SCREEN + OFFSET_Y
         
         is_shchezheskow = "shchezheskow" in self.font_dir.lower()
-        shchezheskow_weight = "regular" if "regular" in self.font_dir.lower() else "bold"
         shchezheskow_dirs = {
-            1: f"fonts/shchezheskow_single_{shchezheskow_weight}",
-            2: f"fonts/shchezheskow_double_{shchezheskow_weight}",
-            3: f"fonts/shchezheskow_triple_{shchezheskow_weight}",
+            1: "fonts/shchezheskow_single_regular",
+            2: "fonts/shchezheskow_double_bold",
+            3: "fonts/shchezheskow_triple_bold",
         }
         
         iterable = []
@@ -1120,8 +1094,8 @@ class Wordforge(QMainWindow):
         self.shch_table.setRowCount(len(CODE_TO_SHCHEZHESKOW))
         s_row_idx = 0
         
-        shch_font_dir = FONT_PROFILES["Shchezheskow Single Bold"]["dir"]
-        shch_scale = FONT_PROFILES["Shchezheskow Single Bold"]["bitmap_base_scale"] * 0.65
+        shch_font_dir = FONT_PROFILES["Shchezheskow Single Regular"]["dir"]
+        shch_scale = FONT_PROFILES["Shchezheskow Single Regular"]["bitmap_base_scale"] * 0.65
         
         for tezhnor_char, roman_code in CODE_TO_SHCHEZHESKOW.items():
             lbl = QLabel()
@@ -1336,7 +1310,7 @@ class Wordforge(QMainWindow):
         self.shchezheskow_display = BitmapRenderer()
         self.shchezheskow_display.setMinimumHeight(200)
         
-        shch_prof = FONT_PROFILES["Shchezheskow Single Bold"]
+        shch_prof = FONT_PROFILES["Shchezheskow Single Regular"]
         self.shchezheskow_display.font_dir = shch_prof["dir"]
         self.shchezheskow_display.base_scale = shch_prof["bitmap_base_scale"]
         self.shchezheskow_display.scale = shch_prof["bitmap_base_scale"] * 0.5 
@@ -1450,8 +1424,8 @@ class Wordforge(QMainWindow):
         self.render_shchezheskow_display = BitmapRenderer()
         self.render_shchezheskow_display.setMinimumSize(4000, 4000)
         
-        self.render_shchezheskow_display.font_dir = FONT_PROFILES["Shchezheskow Single Bold"]["dir"]
-        self.render_shchezheskow_display.base_scale = FONT_PROFILES["Shchezheskow Single Bold"]["bitmap_base_scale"]
+        self.render_shchezheskow_display.font_dir = FONT_PROFILES["Shchezheskow Single Regular"]["dir"]
+        self.render_shchezheskow_display.base_scale = FONT_PROFILES["Shchezheskow Single Regular"]["bitmap_base_scale"]
         
         self.render_shchezheskow_scroll.setWidget(self.render_shchezheskow_display)
         
