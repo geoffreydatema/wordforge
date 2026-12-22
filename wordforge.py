@@ -26,22 +26,20 @@ def load_spec():
         print(f"Failed to load tezhnor_spec.json: {e}")
         sys.exit(1)
 
-def load_shigeyed_spec():
+def load_shchezheskow_spec():
     try:
-        with open('shigeyed_spec.json', 'r', encoding='utf-8') as f:
+        with open('shchezheskow_spec.json', 'r', encoding='utf-8') as f:
             return json.load(f)
     except Exception as e:
-        print(f"Failed to load shigeyed_spec.json: {e}")
-        return {"shigeyed_to_code": {}, "code_to_shigeyed": {}}
+        print(f"Failed to load shchezheskow_spec.json: {e}")
+        return {"syllables": [], "shchezheskow_to_code": {}, "code_to_shchezheskow": {}}
 
-SHIGEYED_SPEC = load_shigeyed_spec()
-SHIGEYED_TO_CODE = SHIGEYED_SPEC.get("shigeyed_to_code", {})
-CODE_TO_SHIGEYED = SHIGEYED_SPEC.get("code_to_shigeyed", {})
-SHIGEYED_VOWELS = set(SHIGEYED_SPEC.get("vowels", []))
-SHIGEYED_CONSONANTS = set(SHIGEYED_SPEC.get("consonants", []))
-TEZHNOR_VOWEL_MAP = SHIGEYED_SPEC.get("tezhnor_vowel_map", {})
-TEZHNOR_CONSONANT_MAP = SHIGEYED_SPEC.get("tezhnor_consonant_map", {})
-SYLLABLES_BY_CONSONANT = SHIGEYED_SPEC.get("shigeyed_categories", {})
+SHCHEZHESKOW_SPEC = load_shchezheskow_spec()
+SHCHEZHESKOW_SYLLABLES = SHCHEZHESKOW_SPEC.get("syllables", [])
+SHCHEZHESKOW_TO_CODE = SHCHEZHESKOW_SPEC.get("shchezheskow_to_code", {})
+CODE_TO_SHCHEZHESKOW = SHCHEZHESKOW_SPEC.get("code_to_shchezheskow", {})
+SORTED_SHCHEZHESKOW_CODES = sorted(CODE_TO_SHCHEZHESKOW.keys(), key=len, reverse=True)
+CONSONANT_TO_SHCHEZHESKOW = {code[0]: code for code in CODE_TO_SHCHEZHESKOW.keys()}
 
 TEZHNOR_SPEC = load_spec()
 TEZHNOR_TO_CODE = TEZHNOR_SPEC["uppercase_to_code"]
@@ -75,7 +73,7 @@ def preload_font_pixmaps():
     for font_key, profile in FONT_PROFILES.items():
         font_dir = profile["dir"]
         
-        mapping = SHIGEYED_TO_CODE if "shigeyed" in font_dir.lower() else CHAR_TO_FILENAME
+        mapping = CODE_TO_SHCHEZHESKOW if "shchezheskow" in font_dir.lower() else CHAR_TO_FILENAME
         for char, filename in mapping.items():
             image_path = os.path.join(font_dir, f"{filename}.png")
             if os.path.exists(image_path):
@@ -260,11 +258,85 @@ FONT_PROFILES = {
         "bitmap_offset_y": 0,
         "bitmap_base_char_spacing": 16
     },
-    "Shigeyed Bold": {
-        "dir": "fonts/shigeyed_bold",
+    "Shchezheskow Single Bold": {
+        "dir": "fonts/shchezheskow_single_bold",
         "text_base_pt": 28,
         "bitmap_base_scale": 0.15,
-        "advance_symbol": 200,
+        "line_height": 440,
+        "space_width": 100,
+        "advance_normal": 254,
+        "advance_square": 254,
+        "advance_wide": 254,
+        "advance_symbol": 254,
+        "padding": 15,
+        "bitmap_offset_x": 0,
+        "bitmap_offset_y": 0,
+        "bitmap_base_char_spacing": 16
+    },
+    "Shchezheskow Single Regular": {
+        "dir": "fonts/shchezheskow_single_regular",
+        "text_base_pt": 28,
+        "bitmap_base_scale": 0.15,
+        "line_height": 440,
+        "space_width": 100,
+        "advance_normal": 254,
+        "advance_square": 254,
+        "advance_wide": 254,
+        "advance_symbol": 254,
+        "padding": 15,
+        "bitmap_offset_x": 0,
+        "bitmap_offset_y": 0,
+        "bitmap_base_char_spacing": 16
+    },
+    "Shchezheskow Double Bold": {
+        "dir": "fonts/shchezheskow_double_bold",
+        "text_base_pt": 28,
+        "bitmap_base_scale": 0.15,
+        "line_height": 440,
+        "space_width": 100,
+        "advance_normal": 254,
+        "advance_square": 254,
+        "advance_wide": 254,
+        "advance_symbol": 254,
+        "padding": 15,
+        "bitmap_offset_x": 0,
+        "bitmap_offset_y": 0,
+        "bitmap_base_char_spacing": 16
+    },
+    "Shchezheskow Double Regular": {
+        "dir": "fonts/shchezheskow_double_regular",
+        "text_base_pt": 28,
+        "bitmap_base_scale": 0.15,
+        "line_height": 440,
+        "space_width": 100,
+        "advance_normal": 254,
+        "advance_square": 254,
+        "advance_wide": 254,
+        "advance_symbol": 254,
+        "padding": 15,
+        "bitmap_offset_x": 0,
+        "bitmap_offset_y": 0,
+        "bitmap_base_char_spacing": 16
+    },
+    "Shchezheskow Triple Bold": {
+        "dir": "fonts/shchezheskow_triple_bold",
+        "text_base_pt": 28,
+        "bitmap_base_scale": 0.15,
+        "line_height": 440,
+        "space_width": 100,
+        "advance_normal": 254,
+        "advance_square": 254,
+        "advance_wide": 254,
+        "advance_symbol": 254,
+        "padding": 15,
+        "bitmap_offset_x": 0,
+        "bitmap_offset_y": 0,
+        "bitmap_base_char_spacing": 16
+    },
+    "Shchezheskow Triple Regular": {
+        "dir": "fonts/shchezheskow_triple_regular",
+        "text_base_pt": 28,
+        "bitmap_base_scale": 0.15,
         "line_height": 440,
         "space_width": 100,
         "advance_normal": 254,
@@ -389,7 +461,13 @@ class BitmapRenderer(QWidget):
         cursor_x = PADDING_SCREEN + OFFSET_X
         cursor_y = PADDING_SCREEN + OFFSET_Y
         
-        is_shigeyed = "shigeyed" in self.font_dir.lower()
+        is_shchezheskow = "shchezheskow" in self.font_dir.lower()
+        shchezheskow_weight = "regular" if "regular" in self.font_dir.lower() else "bold"
+        shchezheskow_dirs = {
+            1: f"fonts/shchezheskow_single_{shchezheskow_weight}",
+            2: f"fonts/shchezheskow_double_{shchezheskow_weight}",
+            3: f"fonts/shchezheskow_triple_{shchezheskow_weight}",
+        }
         
         iterable = []
         raw_tokens = [t for t in re.split(SYMBOL_REGEX_PATTERN, self.text_to_render) if t]
@@ -400,10 +478,10 @@ class BitmapRenderer(QWidget):
             elif token.isspace():
                 iterable.extend(list(token))
             else:
-                if is_shigeyed:
-                    syls = token.split('·')
-                    for s in syls:
-                        if s: iterable.append(s)
+                if is_shchezheskow:
+                    syls = [s for s in token.split('·') if s]
+                    for i in range(0, len(syls), 3):
+                        iterable.append(tuple(syls[i:i+3]))
                 else:
                     iterable.extend(list(token))
                     
@@ -423,6 +501,32 @@ class BitmapRenderer(QWidget):
                     cursor_x = PADDING_SCREEN + OFFSET_X 
                     cursor_y += dynamic_lh
                     actual_max_y = max(actual_max_y, cursor_y + dynamic_lh)
+                actual_max_x = max(actual_max_x, cursor_x)
+                continue
+
+            if is_shchezheskow and isinstance(item, tuple):
+                block_size = len(item)
+                block_dir = shchezheskow_dirs.get(block_size, shchezheskow_dirs[1])
+                raw_advance = metrics.get("advance_square", 254)
+                advance = (raw_advance * self.scale) + effective_char_spacing
+
+                if cursor_x + advance > max_x:
+                    cursor_x = PADDING_SCREEN + OFFSET_X
+                    cursor_y += dynamic_lh
+                    actual_max_y = max(actual_max_y, cursor_y + dynamic_lh)
+
+                square_size = raw_advance * self.scale
+                slot_height = square_size / block_size
+                vertical_align_offset = -(square_size - slot_height) / 2.0
+                for idx, syl in enumerate(item):
+                    pixmap = get_shared_pixmap(syl, block_dir, self.scale)
+                    if pixmap:
+                        active_y = cursor_y + vertical_align_offset + (idx * slot_height)
+                        if painter:
+                            painter.drawPixmap(int(cursor_x), int(active_y), pixmap)
+                        actual_max_y = max(actual_max_y, active_y + pixmap.height())
+
+                cursor_x += advance
                 actual_max_x = max(actual_max_x, cursor_x)
                 continue
                 
@@ -994,53 +1098,53 @@ class Wordforge(QMainWindow):
         def_layout.addWidget(self.def_table)
         self.specs_subtabs.addTab(def_tab, "Tezhnor")
 
-        # --- SHIGEYED SUBTAB ---
-        shig_tab = QWidget()
-        shig_layout = QVBoxLayout(shig_tab)
+        # --- SHCHEZHESKOW SUBTAB ---
+        shch_tab = QWidget()
+        shch_layout = QVBoxLayout(shch_tab)
         
-        self.shig_table = QTableWidget()
-        self.shig_table.setColumnCount(3)
-        self.shig_table.setHorizontalHeaderLabels(["Character", "Tezhnor", "Romanization"])
+        self.shch_table = QTableWidget()
+        self.shch_table.setColumnCount(3)
+        self.shch_table.setHorizontalHeaderLabels(["Character", "Tezhnor", "Romanization"])
         
-        shig_header = self.shig_table.horizontalHeader()
-        shig_header.setSectionResizeMode(0, QHeaderView.ResizeToContents)
-        shig_header.setSectionResizeMode(1, QHeaderView.Stretch)
-        shig_header.setSectionResizeMode(2, QHeaderView.Stretch)
+        shch_header = self.shch_table.horizontalHeader()
+        shch_header.setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        shch_header.setSectionResizeMode(1, QHeaderView.Stretch)
+        shch_header.setSectionResizeMode(2, QHeaderView.Stretch)
         
-        self.shig_table.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.shig_table.setSelectionBehavior(QTableWidget.SelectRows)
-        self.shig_table.verticalHeader().setVisible(False)
-        self.shig_table.verticalHeader().setDefaultSectionSize(45)
-        self.shig_table.setStyleSheet("background-color: #2b2b2b; color: white; gridline-color: #444;")
+        self.shch_table.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.shch_table.setSelectionBehavior(QTableWidget.SelectRows)
+        self.shch_table.verticalHeader().setVisible(False)
+        self.shch_table.verticalHeader().setDefaultSectionSize(45)
+        self.shch_table.setStyleSheet("background-color: #2b2b2b; color: white; gridline-color: #444;")
         
-        self.shig_table.setRowCount(len(SHIGEYED_TO_CODE))
+        self.shch_table.setRowCount(len(CODE_TO_SHCHEZHESKOW))
         s_row_idx = 0
         
-        shig_font_dir = FONT_PROFILES["Shigeyed Bold"]["dir"]
-        shig_scale = FONT_PROFILES["Shigeyed Bold"]["bitmap_base_scale"] * 0.65
+        shch_font_dir = FONT_PROFILES["Shchezheskow Single Bold"]["dir"]
+        shch_scale = FONT_PROFILES["Shchezheskow Single Bold"]["bitmap_base_scale"] * 0.65
         
-        for char, code in SHIGEYED_TO_CODE.items():
+        for tezhnor_char, roman_code in CODE_TO_SHCHEZHESKOW.items():
             lbl = QLabel()
-            pixmap = get_shared_pixmap(char, shig_font_dir, shig_scale)
+            pixmap = get_shared_pixmap(tezhnor_char, shch_font_dir, shch_scale)
             if pixmap: lbl.setPixmap(pixmap)
             lbl.setAlignment(Qt.AlignCenter)
             
-            char_item = QTableWidgetItem(char)
+            char_item = QTableWidgetItem(tezhnor_char)
             char_item.setTextAlignment(Qt.AlignCenter)
             char_item.setFont(QFont("Arial", 16))
             
-            code_item = QTableWidgetItem(code)
+            code_item = QTableWidgetItem(roman_code)
             code_item.setTextAlignment(Qt.AlignCenter)
             code_item.setFont(QFont("Arial", 12))
             
-            self.shig_table.setCellWidget(s_row_idx, 0, lbl)
-            self.shig_table.setItem(s_row_idx, 1, char_item)
-            self.shig_table.setItem(s_row_idx, 2, code_item)
+            self.shch_table.setCellWidget(s_row_idx, 0, lbl)
+            self.shch_table.setItem(s_row_idx, 1, char_item)
+            self.shch_table.setItem(s_row_idx, 2, code_item)
             s_row_idx += 1
             
-        self.shig_table.setSortingEnabled(True)
-        shig_layout.addWidget(self.shig_table)
-        self.specs_subtabs.addTab(shig_tab, "Shigeyed")
+        self.shch_table.setSortingEnabled(True)
+        shch_layout.addWidget(self.shch_table)
+        self.specs_subtabs.addTab(shch_tab, "Shchezheskow")
 
         specs_layout.addWidget(self.specs_subtabs)
         self.top_tabs.addTab(specs_tab, "Specs")
@@ -1098,7 +1202,7 @@ class Wordforge(QMainWindow):
         
         # Typer text edit
         self.typer_input = TyperTextEdit()
-        self.typer_input.textChanged.connect(self.translate_tezhnor_to_shigeyed)
+        self.typer_input.textChanged.connect(self.translate_tezhnor_to_shchezheskow)
         left_editors_layout.addWidget(self.typer_input, stretch=1)
         
         lbl_lower_tezhnor = QLabel("Lowercase Tezhnor (Drafting)")
@@ -1115,20 +1219,20 @@ class Wordforge(QMainWindow):
         """)
         left_editors_layout.addWidget(self.lower_typer_input, stretch=1)
 
-        # --- Shigeyed Typer ---
-        lbl_shigeyed = QLabel("Shigeyed Typer")
-        lbl_shigeyed.setStyleSheet(label_style)
-        left_editors_layout.addWidget(lbl_shigeyed)
+        # --- Shchezheskow Typer ---
+        lbl_shchezheskow = QLabel("Shchezheskow Typer")
+        lbl_shchezheskow.setStyleSheet(label_style)
+        left_editors_layout.addWidget(lbl_shchezheskow)
         
-        self.shigeyed_input = QTextEdit()
-        self.shigeyed_input.setStyleSheet("""
+        self.shchezheskow_input = QTextEdit()
+        self.shchezheskow_input.setStyleSheet("""
             QTextEdit {
                 font-size: 14pt; padding: 10px; background-color: #2b2b2b; 
                 color: #ffab91; border: 1px solid #555; border-radius: 2px;
             }
         """)
-        self.shigeyed_input.textChanged.connect(lambda: self.shigeyed_display.set_text(self.shigeyed_input.toPlainText()))
-        left_editors_layout.addWidget(self.shigeyed_input, stretch=1)
+        self.shchezheskow_input.textChanged.connect(lambda: self.shchezheskow_display.set_text(self.shchezheskow_input.toPlainText()))
+        left_editors_layout.addWidget(self.shchezheskow_input, stretch=1)
 
         translator_layout.addWidget(left_editors_widget, stretch=1)
 
@@ -1164,7 +1268,7 @@ class Wordforge(QMainWindow):
         slider_label_style = "color: #bbb; font-weight: bold; font-size: 10pt;"
 
         self.font_dropdown = QComboBox()
-        tezhnor_fonts = [k for k in FONT_PROFILES.keys() if "shigeyed" not in k.lower()]
+        tezhnor_fonts = [k for k in FONT_PROFILES.keys() if "shchezheskow" not in k.lower()]
         self.font_dropdown.addItems(tezhnor_fonts)
         self.font_dropdown.setCurrentText("Uppercase Bold")
         self.font_dropdown.currentTextChanged.connect(self.change_font_profile)
@@ -1225,19 +1329,19 @@ class Wordforge(QMainWindow):
         )
         right_displays_layout.addWidget(self.typer_bottom, stretch=1)
         
-        lbl_disp_shigeyed = QLabel("Shigeyed Display")
-        lbl_disp_shigeyed.setStyleSheet(label_style)
-        right_displays_layout.addWidget(lbl_disp_shigeyed)
+        lbl_disp_shchezheskow = QLabel("Shchezheskow Display")
+        lbl_disp_shchezheskow.setStyleSheet(label_style)
+        right_displays_layout.addWidget(lbl_disp_shchezheskow)
         
-        self.shigeyed_display = BitmapRenderer()
-        self.shigeyed_display.setMinimumHeight(200)
+        self.shchezheskow_display = BitmapRenderer()
+        self.shchezheskow_display.setMinimumHeight(200)
         
-        shig_prof = FONT_PROFILES["Shigeyed Bold"]
-        self.shigeyed_display.font_dir = shig_prof["dir"]
-        self.shigeyed_display.base_scale = shig_prof["bitmap_base_scale"]
-        self.shigeyed_display.scale = shig_prof["bitmap_base_scale"] * 0.5 
+        shch_prof = FONT_PROFILES["Shchezheskow Single Bold"]
+        self.shchezheskow_display.font_dir = shch_prof["dir"]
+        self.shchezheskow_display.base_scale = shch_prof["bitmap_base_scale"]
+        self.shchezheskow_display.scale = shch_prof["bitmap_base_scale"] * 0.5 
         
-        right_displays_layout.addWidget(self.shigeyed_display, stretch=1)
+        right_displays_layout.addWidget(self.shchezheskow_display, stretch=1)
 
         translator_layout.addWidget(right_displays_widget, stretch=1)
         
@@ -1255,7 +1359,7 @@ class Wordforge(QMainWindow):
         # Bitmap Font Selector (Stacked vertically)
         font_layout = QVBoxLayout()
         self.render_font_dropdown = QComboBox()
-        tezhnor_fonts = [k for k in FONT_PROFILES.keys() if "shigeyed" not in k.lower()]
+        tezhnor_fonts = [k for k in FONT_PROFILES.keys() if "shchezheskow" not in k.lower()]
         self.render_font_dropdown.addItems(tezhnor_fonts)
         self.render_font_dropdown.setCurrentText(CURRENT_FONT_KEY)
         self.render_font_dropdown.currentTextChanged.connect(self.change_font_profile)
@@ -1337,22 +1441,22 @@ class Wordforge(QMainWindow):
         render_tezhnor_layout.addWidget(self.render_tezhnor_scroll)
         self.render_subtabs.addTab(render_tezhnor_tab, "Tezhnor")
         
-        # Shigeyed Subtab
-        render_shigeyed_tab = QWidget()
-        render_shigeyed_layout = QVBoxLayout(render_shigeyed_tab)
+        # Shchezheskow Subtab
+        render_shchezheskow_tab = QWidget()
+        render_shchezheskow_layout = QVBoxLayout(render_shchezheskow_tab)
         
-        self.render_shigeyed_scroll = QScrollArea()
-        self.render_shigeyed_scroll.setWidgetResizable(True)
-        self.render_shigeyed_display = BitmapRenderer()
-        self.render_shigeyed_display.setMinimumSize(4000, 4000)
+        self.render_shchezheskow_scroll = QScrollArea()
+        self.render_shchezheskow_scroll.setWidgetResizable(True)
+        self.render_shchezheskow_display = BitmapRenderer()
+        self.render_shchezheskow_display.setMinimumSize(4000, 4000)
         
-        self.render_shigeyed_display.font_dir = FONT_PROFILES["Shigeyed Bold"]["dir"]
-        self.render_shigeyed_display.base_scale = FONT_PROFILES["Shigeyed Bold"]["bitmap_base_scale"]
+        self.render_shchezheskow_display.font_dir = FONT_PROFILES["Shchezheskow Single Bold"]["dir"]
+        self.render_shchezheskow_display.base_scale = FONT_PROFILES["Shchezheskow Single Bold"]["bitmap_base_scale"]
         
-        self.render_shigeyed_scroll.setWidget(self.render_shigeyed_display)
+        self.render_shchezheskow_scroll.setWidget(self.render_shchezheskow_display)
         
-        render_shigeyed_layout.addWidget(self.render_shigeyed_scroll)
-        self.render_subtabs.addTab(render_shigeyed_tab, "Shigeyed")
+        render_shchezheskow_layout.addWidget(self.render_shchezheskow_scroll)
+        self.render_subtabs.addTab(render_shchezheskow_tab, "Shchezheskow")
         
         render_layout.addWidget(self.render_subtabs, stretch=1)
         
@@ -1626,8 +1730,8 @@ class Wordforge(QMainWindow):
             
         self.typer_bottom.update_settings(scale_factor, lh_factor, cs_val)
         
-        if hasattr(self, 'shigeyed_display'):
-            self.shigeyed_display.update_settings(scale_factor, lh_factor, cs_val)
+        if hasattr(self, 'shchezheskow_display'):
+            self.shchezheskow_display.update_settings(scale_factor, lh_factor, cs_val)
 
     def update_render_settings(self):
         if not hasattr(self, 'render_scale_slider'):
@@ -1647,14 +1751,14 @@ class Wordforge(QMainWindow):
         if hasattr(self, 'render_tezhnor_display'):
             self.render_tezhnor_display.update_settings(scale_factor, lh_factor, cs_val)
             
-        if hasattr(self, 'render_shigeyed_display'):
-            self.render_shigeyed_display.update_settings(scale_factor, lh_factor, cs_val)
+        if hasattr(self, 'render_shchezheskow_display'):
+            self.render_shchezheskow_display.update_settings(scale_factor, lh_factor, cs_val)
 
     def export_render_to_png(self):
-        # Determine whether Tezhnor or Shigeyed tab is currently active
-        is_shigeyed = self.render_subtabs.currentIndex() == 1
-        target_display = self.render_shigeyed_display if is_shigeyed else self.render_tezhnor_display
-        default_name = "shigeyed_render.png" if is_shigeyed else "tezhnor_render.png"
+        # Determine whether Tezhnor or Shchezheskow tab is currently active
+        is_shchezheskow = self.render_subtabs.currentIndex() == 1
+        target_display = self.render_shchezheskow_display if is_shchezheskow else self.render_tezhnor_display
+        default_name = "shchezheskow_render.png" if is_shchezheskow else "tezhnor_render.png"
             
         if not target_display.text_to_render.strip():
             QMessageBox.warning(self, "Empty Render", "There is no text to render!")
@@ -1772,8 +1876,8 @@ class Wordforge(QMainWindow):
         display_text = self.typer_input.toPlainText().replace("<---->", "[]")
         self.typer_bottom.set_text(display_text)
 
-        if hasattr(self, 'translate_tezhnor_to_shigeyed'):
-            self.translate_tezhnor_to_shigeyed()
+        if hasattr(self, 'translate_tezhnor_to_shchezheskow'):
+            self.translate_tezhnor_to_shchezheskow()
             
         if hasattr(self, 'update_active_word_panel'):
             self.update_active_word_panel()
@@ -1781,7 +1885,7 @@ class Wordforge(QMainWindow):
         if hasattr(self, 'render_tezhnor_display'):
             self.render_tezhnor_display.set_text(display_text)
 
-    def translate_tezhnor_to_shigeyed(self):
+    def translate_tezhnor_to_shchezheskow(self):
         tezhnor_text = self.typer_input.toPlainText()
         
         if hasattr(self, 'lower_typer_input'):
@@ -1791,7 +1895,7 @@ class Wordforge(QMainWindow):
             self.lower_typer_input.apply_block_formatting()
             self.lower_typer_input.blockSignals(False)
 
-        self.shigeyed_input.blockSignals(True)
+        self.shchezheskow_input.blockSignals(True)
         tokens = [t for t in re.split(SYMBOL_REGEX_PATTERN, tezhnor_text) if t]
         
         translated_tokens = []
@@ -1805,66 +1909,21 @@ class Wordforge(QMainWindow):
                 translated_tokens.append(token)
                 continue
                 
-            norm_word = ""
-            for char in token:
-                if char in TEZHNOR_VOWEL_MAP:
-                    norm_word += TEZHNOR_VOWEL_MAP[char]
-                elif char in TEZHNOR_CONSONANT_MAP:
-                    norm_word += TEZHNOR_CONSONANT_MAP[char]
-                else:
-                    norm_word += char
-                    
-            shigeyed_output = []
-            cursor = 0
-            
-            while cursor < len(norm_word):
-                char = norm_word[cursor]
-                
-                if char in SHIGEYED_VOWELS:
-                    soft_syl = "Ь" + char
-                    if soft_syl in SYLLABLES_BY_CONSONANT.get("Ь", []):
-                        shigeyed_output.append(soft_syl)
-                    else:
-                        shigeyed_output.append(char) 
-                    cursor += 1
-                    continue
-                    
-                if char in SYLLABLES_BY_CONSONANT:
-                    available_syls = SYLLABLES_BY_CONSONANT[char]
-                    matched = False
-                    
-                    # GREEDY MATCHING: Maximize syllable length (4 -> 3 -> 2)
-                    for length in [3, 2]:
-                        if cursor + length <= len(norm_word):
-                            candidate = norm_word[cursor:cursor+length]
-                            if candidate in available_syls:
-                                # Removed the "next_char is vowel" rejection logic!
-                                shigeyed_output.append(candidate)
-                                cursor += length
-                                matched = True
-                                break
-                    
-                    if not matched:
-                        fallback_syl = available_syls[0] if available_syls else char
-                        shigeyed_output.append(fallback_syl)
-                        cursor += 1
-                else:
-                    shigeyed_output.append(char)
-                    cursor += 1
-                    
-            translated_tokens.append("·".join(shigeyed_output))
+            consonants_only = [char for char in token if char not in VOWELS]
+            shchezheskow_output = [CONSONANT_TO_SHCHEZHESKOW.get(c, c) for c in consonants_only]
+            translated_tokens.append("·".join(shchezheskow_output))
 
-        self.shigeyed_input.setPlainText("".join(translated_tokens))
-        self.shigeyed_input.blockSignals(False)
+        self.shchezheskow_input.setPlainText("".join(translated_tokens))
+        self.shchezheskow_input.blockSignals(False)
         
-        display_text = self.shigeyed_input.toPlainText().replace("<---->", "[]")
-        self.shigeyed_display.set_text(display_text)
+        display_text = self.shchezheskow_input.toPlainText().replace("<---->", "[]")
+        self.shchezheskow_display.set_text(display_text)
         
         if hasattr(self, 'update_active_word_panel'):
             self.update_active_word_panel()
 
-        if hasattr(self, 'render_shigeyed_display'):
-            self.render_shigeyed_display.set_text(display_text)
+        if hasattr(self, 'render_shchezheskow_display'):
+            self.render_shchezheskow_display.set_text(display_text)
 
     def find_dictionary_entry(self, tezhnor_word):
         if isinstance(self.data, dict):

@@ -4345,11 +4345,6 @@
             "notes": "the body part"
         },
         {
-            "conlang": "ШИГЭЬЭΔ",
-            "english": "shigeyed",
-            "notes": "the official imperial language of the Iron Star empire"
-        },
-        {
             "conlang": "ZЭԵА",
             "english": "old",
             "notes": ""
@@ -4383,6 +4378,11 @@
             "conlang": "ΔΣԵЭ",
             "english": "out of/made of",
             "notes": ""
+        },
+        {
+            "conlang": "ΞЭЖЭЩЕ",
+            "english": "shchezheskow",
+            "notes": "the official imperial language of the Iron Star empire"
         }
     ],
     "level2+": [
