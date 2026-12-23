@@ -1,5 +1,5 @@
 {
-    "referential operators": [
+    "referential operator sets": [
         {
             "conlang": "ZО/НИ/ШЭ/ԸУ",
             "english": "es",
@@ -36,12 +36,12 @@
             "notes": "1st person singular"
         },
         {
-            "conlang": "ZО/НЯ/ΞU/რЕ",
+            "conlang": "ΛА/НЯ/ΞU/რЕ",
             "english": "you",
             "notes": "2nd person"
         },
         {
-            "conlang": "ΛО/ТИ/ХЭ/ЩЕ",
+            "conlang": "ΛО/ТИ/ХЭ/ЩУ",
             "english": "we/us",
             "notes": "1st person plural"
         },
@@ -85,6 +85,76 @@
             "english": "there",
             "notes": "distal location anchor"
         }
+    ],
+    "referential operators": [
+        { "conlang": "ZО", "english": "zo", "notes": "plural (es), slot 1 (top-left)" },
+        { "conlang": "НИ", "english": "nee", "notes": "plural (es), slot 2 (bottom-left)" },
+        { "conlang": "ШЭ", "english": "she", "notes": "plural (es), slot 3 (top-right)" },
+        { "conlang": "ԸУ", "english": "kroo", "notes": "plural (es), slot 4 (bottom-right)" },
+        { "conlang": "ΔА", "english": "da", "notes": "possessive ('s), slot 1 (top-left)" },
+        { "conlang": "СИ", "english": "see", "notes": "possessive ('s), slot 2 (bottom-left)" },
+        { "conlang": "ԵU", "english": "ju", "notes": "possessive ('s), slot 3 (top-right)" },
+        { "conlang": "ФJ", "english": "ngiy", "notes": "possessive ('s), slot 4 (bottom-right)" },
+        { "conlang": "МА", "english": "ma", "notes": "present verb (ing), slot 1 (top-left)" },
+        { "conlang": "ПЯ", "english": "pay", "notes": "present verb (ing), slot 2 (bottom-left)" },
+        { "conlang": "ЖЭ", "english": "zhe", "notes": "present verb (ing), slot 3 (top-right)" },
+        { "conlang": "ΨЕ", "english": "stow", "notes": "present verb (ing), slot 4 (bottom-right)" },
+        { "conlang": "КО", "english": "ko", "notes": "past verb (ed), slot 1 (top-left)" },
+        { "conlang": "FИ", "english": "ree", "notes": "past verb (ed), slot 2 (bottom-left)" },
+        { "conlang": "ΘЭ", "english": "the", "notes": "past verb (ed), slot 3 (top-right)" },
+        { "conlang": "ЩЕ", "english": "skow", "notes": "past verb (ed), slot 4 (bottom-right)" },
+        { "conlang": "ВА", "english": "va", "notes": "future verb (fu), slot 1 (top-left)" },
+        { "conlang": "VЯ", "english": "fay", "notes": "future verb (fu), slot 2 (bottom-left)" },
+        { "conlang": "ЦЭ", "english": "tse", "notes": "future verb (fu), slot 3 (top-right)" },
+        { "conlang": "ԷJ", "english": "kviy", "notes": "future verb (fu), slot 4 (bottom-right)" },
+        { "conlang": "ГО", "english": "go", "notes": "adj/adv modifier (ly), slot 1 (top-left)" },
+        { "conlang": "ТЯ", "english": "tay", "notes": "adj/adv modifier (ly), slot 2 (bottom-left)" },
+        { "conlang": "ЧՋ", "english": "chi", "notes": "adj/adv modifier (ly), slot 3 (top-right)" },
+        { "conlang": "WЕ", "english": "svow", "notes": "adj/adv modifier (ly), slot 4 (bottom-right)" },
+        { "conlang": "ЬА", "english": "ya", "notes": "1sg pronoun (I/me), slot 1 (top-left)" },
+        { "conlang": "РЯ", "english": "rray", "notes": "1sg pronoun (I/me), slot 2 (bottom-left)" },
+        { "conlang": "DՋ", "english": "dhi", "notes": "1sg pronoun (I/me), slot 3 (top-right)" },
+        { "conlang": "GJ", "english": "ksiy", "notes": "1sg pronoun (I/me), slot 4 (bottom-right)" },
+        { "conlang": "ΛА", "english": "la", "notes": "2p pronoun (you), slot 1 (top-left)" },
+        { "conlang": "НЯ", "english": "nay", "notes": "2p pronoun (you), slot 2 (bottom-left)" },
+        { "conlang": "ΞU", "english": "shchu", "notes": "2p pronoun (you), slot 3 (top-right)" },
+        { "conlang": "რЕ", "english": "grow", "notes": "2p pronoun (you), slot 4 (bottom-right)" },
+        { "conlang": "ΛО", "english": "lo", "notes": "1pl pronoun (we/us), slot 1 (top-left)" },
+        { "conlang": "ТИ", "english": "tee", "notes": "1pl pronoun (we/us), slot 2 (bottom-left)" },
+        { "conlang": "ХЭ", "english": "khe", "notes": "1pl pronoun (we/us), slot 3 (top-right)" },
+        { "conlang": "ЩУ", "english": "skoo", "notes": "1pl pronoun (we/us), slot 4 (bottom-right)" },
+        { "conlang": "МОГ", "english": "mog", "notes": "3sg masc pronoun (he/him), slot 1 (top-left)" },
+        { "conlang": "FИН", "english": "reen", "notes": "3sg masc pronoun (he/him), slot 2 (bottom-left)" },
+        { "conlang": "DЭХ", "english": "dhekh", "notes": "3sg masc pronoun (he/him), slot 3 (top-right)" },
+        { "conlang": "ձЕΨ", "english": "dvowst", "notes": "3sg masc pronoun (he/him), slot 4 (bottom-right)" },
+        { "conlang": "ВАZ", "english": "vaz", "notes": "3sg fem pronoun (she/her), slot 1 (top-left)" },
+        { "conlang": "СИН", "english": "seen", "notes": "3sg fem pronoun (she/her), slot 2 (bottom-left)" },
+        { "conlang": "ԵՋШ", "english": "jish", "notes": "3sg fem pronoun (she/her), slot 3 (top-right)" },
+        { "conlang": "ΨЕФ", "english": "stowng", "notes": "3sg fem pronoun (she/her), slot 4 (bottom-right)" },
+        { "conlang": "ВОΔ", "english": "vod", "notes": "3pl pronoun (they/them), slot 1 (top-left)" },
+        { "conlang": "ТИС", "english": "tees", "notes": "3pl pronoun (they/them), slot 2 (bottom-left)" },
+        { "conlang": "ΞЭΘ", "english": "shcheth", "notes": "3pl pronoun (they/them), slot 3 (top-right)" },
+        { "conlang": "ԸЕձ", "english": "krowdv", "notes": "3pl pronoun (they/them), slot 4 (bottom-right)" },
+        { "conlang": "КОМ", "english": "kom", "notes": "3sg neut pronoun (it), slot 1 (top-left)" },
+        { "conlang": "НИТ", "english": "neet", "notes": "3sg neut pronoun (it), slot 2 (bottom-left)" },
+        { "conlang": "ЧЭΞ", "english": "cheshch", "notes": "3sg neut pronoun (it), slot 3 (top-right)" },
+        { "conlang": "ΨУԷ", "english": "stookv", "notes": "3sg neut pronoun (it), slot 4 (bottom-right)" },
+        { "conlang": "ВАГА", "english": "vaga", "notes": "proximal pointer (this), slot 1 (top-left)" },
+        { "conlang": "НИРЯ", "english": "neerray", "notes": "proximal pointer (this), slot 2 (bottom-left)" },
+        { "conlang": "ЦЭЖЭ", "english": "tsezhe", "notes": "proximal pointer (this), slot 3 (top-right)" },
+        { "conlang": "WЕФЕ", "english": "svowngow", "notes": "proximal pointer (this), slot 4 (bottom-right)" },
+        { "conlang": "МАΔО", "english": "mado", "notes": "distal pointer (that), slot 1 (top-left)" },
+        { "conlang": "СИТЯ", "english": "seetay", "notes": "distal pointer (that), slot 2 (bottom-left)" },
+        { "conlang": "ХЭЧЭ", "english": "kheche", "notes": "distal pointer (that), slot 3 (top-right)" },
+        { "conlang": "ձJრЕ", "english": "dviygrow", "notes": "distal pointer (that), slot 4 (bottom-right)" },
+        { "conlang": "БАZО", "english": "bazo", "notes": "proximal location (here), slot 1 (top-left)" },
+        { "conlang": "FИQЯ", "english": "reeway", "notes": "proximal location (here), slot 2 (bottom-left)" },
+        { "conlang": "ЖЭΞU", "english": "zheshchu", "notes": "proximal location (here), slot 3 (top-right)" },
+        { "conlang": "GЕΨУ", "english": "ksowstoo", "notes": "proximal location (here), slot 4 (bottom-right)" },
+        { "conlang": "ГОΛО", "english": "golo", "notes": "distal location (there), slot 1 (top-left)" },
+        { "conlang": "ТЯРИ", "english": "tayrree", "notes": "distal location (there), slot 2 (bottom-left)" },
+        { "conlang": "ΘЭЖЭ", "english": "thezhe", "notes": "distal location (there), slot 3 (top-right)" },
+        { "conlang": "ЩЕWЕ", "english": "skowsvow", "notes": "distal location (there), slot 4 (bottom-right)" }
     ],
     "neutral operators": [
         {
@@ -173,11 +243,6 @@
             "notes": ""
         },
         {
-            "conlang": "ТИ",
-            "english": "in",
-            "notes": "interior spatial anchor"
-        },
-        {
             "conlang": "МОЖ",
             "english": "out",
             "notes": "exterior spatial anchor"
@@ -251,11 +316,6 @@
             "conlang": "ШТЯ",
             "english": "then",
             "notes": "conditional consequent"
-        },
-        {
-            "conlang": "НИТ",
-            "english": "because",
-            "notes": "causal linker"
         },
         {
             "conlang": "ΔЬЭ",
@@ -365,6 +425,16 @@
         {
             "conlang": "ТА",
             "english": "not",
+            "notes": ""
+        },
+        {
+            "conlang": "ЩFА",
+            "english": "in",
+            "notes": ""
+        },
+        {
+            "conlang": "НИЧЭТ",
+            "english": "becuse",
             "notes": ""
         }
     ],
@@ -4383,6 +4453,11 @@
             "conlang": "ΞЭЖЭЩЕ",
             "english": "shchezheskow",
             "notes": "the official imperial language of the Iron Star empire"
+        },
+        {
+            "conlang": "ЖЯVУЦ",
+            "english": "taste",
+            "notes": "the taste of something"
         }
     ],
     "level2+": [

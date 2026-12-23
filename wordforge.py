@@ -808,9 +808,9 @@ class Wordforge(QMainWindow):
         font = QFont("Arial", 12)
         self.setFont(font)
         self.filename = "dictionary.json"
-        self.categories = ["referential operators", "neutral operators", "level1", "level2+"]
         self.tables = {} 
         self.data = self.load_data()
+        self.categories = list(self.data.keys())
 
         preload_font_pixmaps()
         load_unicode_fonts()
@@ -826,12 +826,13 @@ class Wordforge(QMainWindow):
         self.typer_input.installEventFilter(self.key_filter)
 
     def load_data(self):
-        default_data = {cat: [] for cat in self.categories}
+        default_data = {}
         if not os.path.exists(self.filename): return default_data
         try:
             with open(self.filename, 'r', encoding='utf-8') as f:
                 content = f.read().strip()
-                return json.loads(content) if content else default_data
+                data = json.loads(content) if content else default_data
+                return data if isinstance(data, dict) else default_data
         except: return default_data
 
     def save_data(self):
