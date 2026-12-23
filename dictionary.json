@@ -1,89 +1,89 @@
 {
     "referential operators": [
         {
-            "conlang": "ZИ",
-            "english": "plural",
-            "notes": "plural"
+            "conlang": "ZО/НИ/ШЭ/ԸУ",
+            "english": "es",
+            "notes": "plural word ending"
         },
         {
-            "conlang": "ΔА",
-            "english": "of",
+            "conlang": "ΔА/СИ/ԵU/ФJ",
+            "english": "'s",
             "notes": "possessive linker"
         },
         {
-            "conlang": "ЬЭ",
-            "english": "I/i/me",
-            "notes": "1st person singular"
-        },
-        {
-            "conlang": "ША",
-            "english": "you",
-            "notes": "2nd person"
-        },
-        {
-            "conlang": "ПОЖ",
-            "english": "he/him",
-            "notes": "3rd person masculine"
-        },
-        {
-            "conlang": "СЭНА",
-            "english": "she/her",
-            "notes": "3rd person feminine"
-        },
-        {
-            "conlang": "ΛА",
-            "english": "we/us",
-            "notes": "1st person plural"
-        },
-        {
-            "conlang": "ΨО",
-            "english": "it",
-            "notes": "3rd person neuter / object"
-        },
-        {
-            "conlang": "ХЭРА",
-            "english": "they/them",
-            "notes": "3rd person plural"
-        },
-        {
-            "conlang": "ЦЭ",
-            "english": "this",
-            "notes": "proximal entity pointer"
-        },
-        {
-            "conlang": "ШТА",
-            "english": "that",
-            "notes": "distal entity pointer"
-        },
-        {
-            "conlang": "WЭΨ",
-            "english": "here",
-            "notes": "proximal location anchor"
-        },
-        {
-            "conlang": "ЖАТ",
-            "english": "there",
-            "notes": "distal location anchor"
-        },
-        {
-            "conlang": "ЖЭ",
+            "conlang": "МА/ПЯ/ЖЭ/ΨЕ",
             "english": "ing",
             "notes": "present verb"
         },
         {
-            "conlang": "НИ",
+            "conlang": "КО/FИ/ΘЭ/ЩЕ",
             "english": "ed",
             "notes": "past verb"
         },
         {
-            "conlang": "FИ",
+            "conlang": "ВА/VЯ/ЦЭ/ԷJ",
             "english": "fu",
             "notes": "future verb"
         },
         {
-            "conlang": "РА",
+            "conlang": "ГО/ТЯ/ЧՋ/WЕ",
             "english": "ly",
             "notes": "converts a root word into an adjective or adverb"
+        },
+        {
+            "conlang": "ЬА/РЯ/DՋ/GJ",
+            "english": "I/i/me",
+            "notes": "1st person singular"
+        },
+        {
+            "conlang": "ZО/НЯ/ΞU/რЕ",
+            "english": "you",
+            "notes": "2nd person"
+        },
+        {
+            "conlang": "ΛО/ТИ/ХЭ/ЩЕ",
+            "english": "we/us",
+            "notes": "1st person plural"
+        },
+        {
+            "conlang": "МОГ/FИН/DЭХ/ձЕΨ",
+            "english": "he/him",
+            "notes": "3rd person masculine"
+        },
+        {
+            "conlang": "ВАZ/СИН/ԵՋШ/ΨЕФ",
+            "english": "she/her",
+            "notes": "3rd person feminine"
+        },
+        {
+            "conlang": "ВОΔ/ТИС/ΞЭΘ/ԸЕձ",
+            "english": "they/them",
+            "notes": "3rd person plural"
+        },
+        {
+            "conlang": "КОМ/НИТ/ЧЭΞ/ΨУԷ",
+            "english": "it",
+            "notes": "3rd person neuter / object"
+        },
+        {
+            "conlang": "ВАГА/НИРЯ/ЦЭЖЭ/WЕФЕ",
+            "english": "this",
+            "notes": "proximal entity pointer"
+        },
+        {
+            "conlang": "МАΔО/СИТЯ/ХЭЧЭ/ձJრЕ",
+            "english": "that",
+            "notes": "distal entity pointer"
+        },
+        {
+            "conlang": "БАZО/FИQЯ/ЖЭΞU/GЕΨУ",
+            "english": "here",
+            "notes": "proximal location anchor"
+        },
+        {
+            "conlang": "ГОΛО/ТЯРИ/ΘЭЖЭ/ЩЕWЕ",
+            "english": "there",
+            "notes": "distal location anchor"
         }
     ],
     "neutral operators": [
