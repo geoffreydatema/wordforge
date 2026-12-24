@@ -5,8 +5,8 @@
             "e": "is/are/am/be",
             "n": "state/existence",
             "c": [
-                "01428",
-                "00719"
+                "04964",
+                "02978"
             ]
         },
         {
@@ -507,54 +507,94 @@
     ],
     "level 1": [
         {
-            "t": "ОԷОΔА",
+            "t": "УԷИРА",
             "e": "water",
-            "n": ""
+            "n": "",
+            "c": [
+                "-06620",
+                "-17874"
+            ]
         },
         {
-            "t": "ТЕЬ",
+            "t": "ТОЬ",
             "e": "tea",
-            "n": "any drink made from dried leaves and hot water"
+            "n": "any drink made from dried leaves and hot water",
+            "c": [
+                "-11254",
+                "04302"
+            ]
         },
         {
-            "t": "СОVЭ",
+            "t": "СОVА",
             "e": "coffee",
-            "n": "any drink made from dried ground beans and hot water"
+            "n": "any drink made from dried ground beans and hot water",
+            "c": [
+                "-17874",
+                "06619"
+            ]
         },
         {
-            "t": "КОЖА",
+            "t": "КОЖИ",
             "e": "cat",
-            "n": "any cat like animal"
+            "n": "any cat like animal",
+            "c": [
+                "-13571",
+                "-08937"
+            ]
         },
         {
-            "t": "РАΨЭТ",
+            "t": "РИΛО",
             "e": "plant",
-            "n": ""
+            "n": "",
+            "c": [
+                "-11254",
+                "-19860"
+            ]
         },
         {
-            "t": "ЭЖΣН",
+            "t": "ЭЖΣ",
             "e": "name",
-            "n": "the name of something or someone"
+            "n": "the name of something or someone",
+            "c": [
+                "07281",
+                "07943"
+            ]
         },
         {
-            "t": "УΨВАН",
+            "t": "ЭΨВАԵ",
             "e": "user",
-            "n": ""
+            "n": "",
+            "c": [
+                "03971",
+                "10591"
+            ]
         },
         {
-            "t": "НЬУГЭЦЬА",
+            "t": "НЬУГЭЦЬΣ",
             "e": "never",
-            "n": ""
+            "n": "",
+            "c": [
+                "04633",
+                "-05958"
+            ]
         },
         {
-            "t": "ВЭМ",
+            "t": "ԸЭХ",
             "e": "time",
-            "n": "a quantity or interval of time"
+            "n": "a quantity or interval of time",
+            "c": [
+                "27802",
+                "01985"
+            ]
         },
         {
             "t": "ձОЖОС",
             "e": "cosmos",
-            "n": "the universe, all of outer space"
+            "n": "the universe, all of outer space",
+            "c": [
+                "05295",
+                "07281"
+            ]
         },
         {
             "t": "ԸЭ",

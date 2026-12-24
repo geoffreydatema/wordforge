@@ -903,8 +903,8 @@ class CoordinateMapWidget(QWidget):
         # Alphabet grid inside quadrants
         half = plot_size / 2
         quadrant_layouts = [
-            (left, top, ["БВГΔZЬКΛМ", "АО"]),      # top-left
-            (cx, top,   ["ХԵЖЦЧШΞΘD", "ЭՋU"]),     # top-right
+            (left, top, ["АО", "БВГΔZЬКΛМ"]),      # top-left
+            (cx, top,   ["ЭՋU", "ХԵЖЦЧШΞΘD"]),     # top-right
             (left, cy,  ["НПРСVТՑFQ", "ЯИ"]),      # bottom-left
             (cx, cy,    ["ФΨЩWGԸԷრձ", "JЕУ"]),     # bottom-right
         ]
