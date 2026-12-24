@@ -803,12 +803,16 @@ class PhysicalKeyFilter(QObject):
 class CoordinateMapWidget(QWidget):
     MIN_VAL = -32768
     MAX_VAL = 32767
+    pointChanged = Signal(int, int)
+    pointDragFinished = Signal(int, int)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.setMinimumHeight(260)
         self.point = None
         self.point_label = ""
+        self._dragging = False
+        self._plot_rect = (0, 0, 1)
 
     def set_point(self, x, y, label=""):
         self.point = (float(x), float(y))
@@ -818,7 +822,67 @@ class CoordinateMapWidget(QWidget):
     def clear_point(self):
         self.point = None
         self.point_label = ""
+        self._dragging = False
         self.update()
+
+    def _point_to_screen(self, px, py):
+        left, top, plot_size = self._plot_rect
+        span = float(self.MAX_VAL - self.MIN_VAL)
+        nx = max(0.0, min(1.0, (px - self.MIN_VAL) / span))
+        ny = max(0.0, min(1.0, (self.MAX_VAL - py) / span))
+        return left + nx * plot_size, top + ny * plot_size
+
+    def _screen_to_point(self, sx, sy):
+        left, top, plot_size = self._plot_rect
+        span = float(self.MAX_VAL - self.MIN_VAL)
+        nx = max(0.0, min(1.0, (sx - left) / plot_size))
+        ny = max(0.0, min(1.0, (sy - top) / plot_size))
+        x = int(round(self.MIN_VAL + nx * span))
+        y = int(round(self.MAX_VAL - ny * span))
+        x = max(self.MIN_VAL, min(self.MAX_VAL, x))
+        y = max(self.MIN_VAL, min(self.MAX_VAL, y))
+        return x, y
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton and self.point is not None:
+            dx, dy = self._point_to_screen(self.point[0], self.point[1])
+            pos = event.position()
+            if (pos.x() - dx) ** 2 + (pos.y() - dy) ** 2 <= 14 ** 2:
+                self._dragging = True
+                self.setCursor(Qt.ClosedHandCursor)
+                return
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._dragging:
+            pos = event.position()
+            x, y = self._screen_to_point(pos.x(), pos.y())
+            self.point = (float(x), float(y))
+            self.update()
+            self.pointChanged.emit(x, y)
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton and self._dragging:
+            self._dragging = False
+            self.unsetCursor()
+            if self.point is not None:
+                self.pointDragFinished.emit(int(round(self.point[0])), int(round(self.point[1])))
+            return
+        super().mouseReleaseEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == Qt.LeftButton and self.point is None:
+            left, top, plot_size = self._plot_rect
+            pos = event.position()
+            if left <= pos.x() <= left + plot_size and top <= pos.y() <= top + plot_size:
+                x, y = self._screen_to_point(pos.x(), pos.y())
+                self.point = (float(x), float(y))
+                self.update()
+                self.pointDragFinished.emit(x, y)
+                return
+        super().mouseDoubleClickEvent(event)
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -834,6 +898,29 @@ class CoordinateMapWidget(QWidget):
         top = (h - plot_size) / 2
         cx = left + plot_size / 2
         cy = top + plot_size / 2
+        self._plot_rect = (left, top, plot_size)
+
+        # Alphabet grid inside quadrants
+        half = plot_size / 2
+        quadrant_layouts = [
+            (left, top, ["БВГΔZЬКΛМ", "АО"]),      # top-left
+            (cx, top,   ["ХԵЖЦЧШΞΘD", "ЭՋU"]),     # top-right
+            (left, cy,  ["НПРСVТՑFQ", "ЯИ"]),      # bottom-left
+            (cx, cy,    ["ФΨЩWGԸԷრձ", "JЕУ"]),     # bottom-right
+        ]
+        painter.setPen(QColor("#555555"))
+        painter.setFont(QFont("Noto Sans", 8))
+        q_fm = painter.fontMetrics()
+        for qx, qy, row_strings in quadrant_layouts:
+            num_rows = len(row_strings)
+            row_h = half / num_rows
+            for r_idx, row_str in enumerate(row_strings):
+                num_cols = len(row_str)
+                col_w = half / num_cols
+                for c_idx, ch in enumerate(row_str):
+                    tx = qx + c_idx * col_w + (col_w - q_fm.horizontalAdvance(ch)) / 2
+                    ty = qy + r_idx * row_h + (row_h + q_fm.ascent()) / 2 - 1
+                    painter.drawText(int(tx), int(ty), ch)
 
         # Outer border
         painter.setPen(QColor("#555555"))
@@ -864,12 +951,7 @@ class CoordinateMapWidget(QWidget):
 
         # Selected point
         if self.point is not None:
-            px, py = self.point
-            span = float(self.MAX_VAL - self.MIN_VAL)
-            nx = max(0.0, min(1.0, (px - self.MIN_VAL) / span))
-            ny = max(0.0, min(1.0, (self.MAX_VAL - py) / span))
-            dx = left + nx * plot_size
-            dy = top + ny * plot_size
+            dx, dy = self._point_to_screen(self.point[0], self.point[1])
 
             painter.setBrush(QColor("#4fc3f7"))
             painter.setPen(QColor("#ffffff"))
@@ -1036,6 +1118,8 @@ class Wordforge(QMainWindow):
         mapping_layout = QVBoxLayout(mapping_tab)
         mapping_layout.setContentsMargins(0, 0, 0, 0)
         self.coord_map = CoordinateMapWidget()
+        self.coord_map.pointChanged.connect(self.on_coordinate_dragged)
+        self.coord_map.pointDragFinished.connect(self.on_coordinate_drag_finished)
         mapping_layout.addWidget(self.coord_map)
         self.coord_label = CoordinateLineEdit("")
         self.coord_label.editFinished.connect(self.save_coordinate_edit)
@@ -1633,6 +1717,29 @@ class Wordforge(QMainWindow):
         if 0 <= row < len(items):
             items[row][key] = item.text().strip()
             self.save_data()
+
+    def _format_coord(self, val):
+        return f"-{abs(val):05d}" if val < 0 else f"{val:05d}"
+
+    def on_coordinate_dragged(self, x, y):
+        if hasattr(self, 'coord_label'):
+            self.coord_label.setReadOnly(True)
+            self.coord_label.setText(f"[:{self._format_coord(x)}::{self._format_coord(y)}:]")
+
+    def on_coordinate_drag_finished(self, x, y):
+        category = getattr(self, "selected_category", None)
+        row = getattr(self, "selected_row", -1)
+        if category is None or row < 0:
+            return
+        items = self.data.get(category, [])
+        if row >= len(items):
+            return
+        x_str = self._format_coord(x)
+        y_str = self._format_coord(y)
+        items[row]["c"] = [x_str, y_str]
+        self.save_data()
+        if hasattr(self, 'coord_label'):
+            self.coord_label.setText(f"[:{x_str}::{y_str}:]")
 
     def save_coordinate_edit(self, text):
         category = getattr(self, "selected_category", None)
