@@ -1644,6 +1644,8 @@ class Wordforge(QMainWindow):
             return
 
         cleaned = text.strip()
+        if cleaned.startswith("[:") and cleaned.endswith(":]"):
+            cleaned = cleaned[2:-2].strip()
         match = re.fullmatch(r'(-?\d{1,5})(?:,\s*|\s+|::?)(-?\d{1,5})', cleaned)
         if match:
             x_str, y_str = match.group(1), match.group(2)
