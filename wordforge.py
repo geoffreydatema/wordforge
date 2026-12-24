@@ -1456,11 +1456,11 @@ class Wordforge(QMainWindow):
         text_to_copy = ""
         
         if col == 0:
-            text_to_copy = item_data.get('conlang', '')
+            text_to_copy = item_data.get('t', '')
         elif col == 1:
-            text_to_copy = item_data.get('english', '')
+            text_to_copy = item_data.get('e', '')
         elif col == 2:
-            text_to_copy = item_data.get('notes', '')
+            text_to_copy = item_data.get('n', '')
 
         if not text_to_copy:
             return
@@ -1572,8 +1572,8 @@ class Wordforge(QMainWindow):
 
         for category in self.categories:
             for item in self.data[category]:
-                existing_conlang = item.get("conlang", "").strip().lower()
-                existing_english = item.get("english", "").strip().lower()
+                existing_conlang = item.get("t", "").strip().lower()
+                existing_english = item.get("e", "").strip().lower()
 
                 ex_c_words = set(w.strip() for w in existing_conlang.split() if w.strip())
                 ex_e_clean = existing_english.replace('/', ' ')
@@ -1583,8 +1583,8 @@ class Wordforge(QMainWindow):
                 english_conflict = bool(new_e_words.intersection(ex_e_words))
 
                 if conlang_conflict or english_conflict:
-                    c_word = item.get("conlang", "")
-                    e_word = item.get("english", "")
+                    c_word = item.get("t", "")
+                    e_word = item.get("e", "")
                     conflicts.append(f"• <b>{c_word}</b> <i>({e_word})</i>")
 
         if conflicts:
@@ -1619,7 +1619,7 @@ class Wordforge(QMainWindow):
                 return  
 
         cat = self.categories[self.tabs.currentIndex()]
-        self.data[cat].append({ "conlang": conlang, "english": english, "notes": notes })
+        self.data[cat].append({ "t": conlang, "e": english, "n": notes })
         self.save_data()
         self.refresh_table(cat)
         
@@ -1646,7 +1646,7 @@ class Wordforge(QMainWindow):
         
         for r, item in enumerate(items):
             table.insertRow(r)
-            lore_word_raw = item.get('conlang', '')
+            lore_word_raw = item.get('t', '')
             label = QLabel(lore_word_raw)
             label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
             label.setMinimumWidth(150)
@@ -1655,11 +1655,11 @@ class Wordforge(QMainWindow):
             
             table.setCellWidget(r, 0, label)
             
-            english_item = QTableWidgetItem(item.get('english', ''))
+            english_item = QTableWidgetItem(item.get('e', ''))
             english_item.setFont(QFont("Arial", 11))
             table.setItem(r, 1, english_item)
             
-            notes_item = QTableWidgetItem(item.get('notes', ''))
+            notes_item = QTableWidgetItem(item.get('n', ''))
             notes_item.setFont(QFont("Arial", 11))
             table.setItem(r, 2, notes_item)
 
@@ -1777,8 +1777,8 @@ class Wordforge(QMainWindow):
         eng_to_lore = {}
         for category in self.categories:
             for item in self.data[category]:
-                eng_definitions = item.get("english", "").strip().lower()
-                conlang_word = item.get("conlang", "").strip()
+                eng_definitions = item.get("e", "").strip().lower()
+                conlang_word = item.get("t", "").strip()
                 
                 if eng_definitions and conlang_word:
                     for sub_word in eng_definitions.split('/'):
@@ -1904,12 +1904,12 @@ class Wordforge(QMainWindow):
         if isinstance(self.data, dict):
             for category_list in self.data.values():
                 for entry in category_list:
-                    if entry.get("conlang") == tezhnor_word:
+                    if entry.get("t") == tezhnor_word:
                         return entry
                         
         elif isinstance(self.data, list):
             for entry in self.data:
-                if entry.get("conlang") == tezhnor_word:
+                if entry.get("t") == tezhnor_word:
                     return entry
                     
         return None
@@ -1951,8 +1951,8 @@ class Wordforge(QMainWindow):
                 eng_word = eng_word.lower()
                 for category in self.categories:
                     for item in self.data[category]:
-                        eng_defs = item.get("english", "").strip().lower()
-                        conlang_word = item.get("conlang", "").strip()
+                        eng_defs = item.get("e", "").strip().lower()
+                        conlang_word = item.get("t", "").strip()
                         if eng_defs and conlang_word:
                             for sub_word in eng_defs.split('/'):
                                 if sub_word.strip() == eng_word and conlang_word not in active_tezhnor_words:
@@ -1970,8 +1970,8 @@ class Wordforge(QMainWindow):
         for opt in active_tezhnor_words:
             entry = self.find_dictionary_entry(opt)
             if entry:
-                def_text = entry.get("english", entry.get("definition", "Unknown Definition"))
-                notes_text = entry.get("notes", "")
+                def_text = entry.get("e", entry.get("definition", "Unknown Definition"))
+                notes_text = entry.get("n", "")
                 notes_html = f" <span style='color:#888;'>({notes_text})</span>" if notes_text else ""
                 html_output += f"<b style='color:#81d4fa;'>{opt}</b>: {def_text}{notes_html}<br>"
             else:
