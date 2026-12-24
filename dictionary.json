@@ -1,97 +1,97 @@
 {
-    "neutral operators": [
+    "level 0": [
         {
-            "t": "СЭ",
+            "t": "ΞΣ",
             "e": "is/are/am/be",
             "n": "state/existence"
         },
         {
-            "t": "ΞА",
+            "t": "СVИ",
             "e": "who",
             "n": "interrogative (person)"
         },
         {
-            "t": "ЧЭ",
+            "t": "РАZО",
             "e": "what",
             "n": "interrogative (thing)"
         },
         {
-            "t": "ZЬЭ",
+            "t": "БЬΣF",
             "e": "where",
             "n": "interrogative (location)"
         },
         {
-            "t": "ВΣТ",
+            "t": "ХИԵ",
             "e": "when",
             "n": "interrogative (time)"
         },
         {
-            "t": "КИΔ",
+            "t": "ЧАЩ",
             "e": "why",
             "n": ""
         },
         {
-            "t": "ΛОС",
+            "t": "ЖΣGУ",
             "e": "how",
             "n": "interrogative (method/manner)"
         },
         {
-            "t": "ТՋС",
+            "t": "QЯВЮ",
             "e": "which",
             "n": "interrogative (selection)"
         },
         {
-            "t": "КУ",
+            "t": "КΣ",
             "e": "to",
             "n": "directional vector (target)"
         },
         {
-            "t": "ձЭ",
+            "t": "ԸЮ",
             "e": "from",
             "n": "directional vector (source)"
         },
         {
-            "t": "ХУВ",
+            "t": "ГЭΘЕ",
             "e": "through",
             "n": ""
         },
         {
-            "t": "ЭРЭΔ",
+            "t": "FАΔО",
             "e": "across",
             "n": ""
         },
         {
-            "t": "ШИРТ",
+            "t": "БАТJ",
             "e": "between",
             "n": "intermediate / medial spatial anchor"
         },
         {
-            "t": "QU",
+            "t": "ИΔΣ",
             "e": "with",
             "n": "comitative linker"
         },
         {
-            "t": "РЭВ",
+            "t": "НЮМА",
             "e": "without",
             "n": ""
         },
         {
-            "t": "НЕQТ",
+            "t": "НАQТ",
             "e": "on",
             "n": ""
         },
         {
-            "t": "ΛΣΔ",
+            "t": "ΛИТ",
             "e": "at",
             "n": ""
         },
         {
-            "t": "МОЖ",
+            "t": "МОТ",
             "e": "out",
             "n": "exterior spatial anchor"
         },
         {
-            "t": "ВОМ",
+            "t": "ВJМ",
             "e": "above",
             "n": ""
         },
@@ -101,183 +101,183 @@
             "n": ""
         },
         {
-            "t": "QЭЩ",
+            "t": "ΔИЬО",
             "e": "below",
             "n": ""
         },
         {
-            "t": "СУВА",
+            "t": "ВZЯМ",
             "e": "under",
             "n": ""
         },
         {
-            "t": "ԷА",
+            "t": "ТЮ",
             "e": "by",
             "n": ""
         },
         {
-            "t": "WЭНТ",
+            "t": "WЭШ",
             "e": "about",
             "n": ""
         },
         {
-            "t": "ՑЭ",
+            "t": "ЖՋН",
             "e": "before",
             "n": "prior temporal anchor"
         },
         {
-            "t": "ГЮНА",
+            "t": "ΨЕձΣ",
             "e": "after",
             "n": "subsequent temporal anchor"
         },
         {
-            "t": "ПРЭΔ",
+            "t": "ХАЖΣ",
             "e": "until",
             "n": ""
         },
         {
-            "t": "ШΛЭ",
+            "t": "ШЕԵ",
             "e": "since",
             "n": ""
         },
         {
-            "t": "ВИ",
+            "t": "БΣ",
             "e": "and",
             "n": "conjunction (additive)"
         },
         {
-            "t": "РИ",
+            "t": "ЦЮ",
             "e": "or",
             "n": "conjunction (alternative)"
         },
         {
-            "t": "ВО",
+            "t": "ΣΔU",
             "e": "if",
             "n": "conditional antecedent"
         },
         {
-            "t": "ШТЯ",
+            "t": "КЮЖЕ",
             "e": "then",
             "n": "conditional consequent"
         },
         {
-            "t": "ΔЬЭ",
+            "t": "ΞЭ",
             "e": "yes",
-            "n": "affirmation statement"
+            "n": ""
         },
         {
-            "t": "ԸА",
+            "t": "ЕΨ",
             "e": "no",
-            "n": "negation statement"
+            "n": ""
         },
         {
-            "t": "СИПА",
+            "t": "САԵЭ",
             "e": "some/partial",
-            "n": "partitive scope operator"
+            "n": ""
         },
         {
-            "t": "РЭШ",
+            "t": "РАШЕ",
             "e": "all",
-            "n": "universal scope operator"
+            "n": ""
         },
         {
-            "t": "СИТ",
+            "t": "СΣЧ",
             "e": "each",
-            "n": "distributive scope"
+            "n": ""
         },
         {
-            "t": "ZИЧА",
+            "t": "ZИЧJ",
             "e": "every",
-            "n": "exhaustive scope"
+            "n": ""
         },
         {
-            "t": "ХАΨ",
+            "t": "ЧЯЬЕ",
             "e": "any",
-            "n": "arbitrary scope"
+            "n": ""
         },
         {
-            "t": "QИС",
+            "t": "DУQО",
             "e": "only",
             "n": ""
         },
         {
-            "t": "МИРА",
+            "t": "МИΘЭ",
             "e": "even",
             "n": ""
         },
         {
-            "t": "QАН",
+            "t": "ГΣЩ",
             "e": "both",
-            "n": "dual quantifier"
+            "n": ""
         },
         {
-            "t": "КИΛ",
+            "t": "КИԵΣ",
             "e": "few",
-            "n": "paucal quantifier"
+            "n": ""
         },
         {
-            "t": "АЧА",
+            "t": "АЖНИ",
             "e": "more",
-            "n": "positive scalar operator"
+            "n": ""
         },
         {
-            "t": "СОТ",
+            "t": "СΣТ",
             "e": "less",
-            "n": "negative scalar operator"
+            "n": ""
         },
         {
-            "t": "GА",
+            "t": "ՑЮԵ",
             "e": "than",
             "n": ""
         },
         {
-            "t": "ПЕ",
+            "t": "ЩΣZ",
             "e": "as",
             "n": ""
         },
         {
-            "t": "НЭРУ",
+            "t": "ОЖЕ",
             "e": "very",
             "n": ""
         },
         {
-            "t": "МЭШТ",
+            "t": "ПΣΔЭ",
             "e": "most",
             "n": ""
         },
         {
-            "t": "GАРА",
+            "t": "FАΘЯЬЕ",
             "e": "enough",
-            "n": "threshold quantifier"
+            "n": ""
         },
         {
-            "t": "ВЭТЭ",
+            "t": "ТАΛ",
             "e": "for",
             "n": ""
         },
         {
-            "t": "СОΛ",
+            "t": "СИР",
             "e": "but",
             "n": ""
         },
         {
-            "t": "КА",
+            "t": "БΣԵ",
             "e": "have/has",
             "n": ""
         },
         {
-            "t": "ТА",
+            "t": "ԸΣЖ",
             "e": "not",
             "n": ""
         },
         {
-            "t": "ЩFА",
+            "t": "ПЬА",
             "e": "in",
             "n": ""
         },
         {
-            "t": "НИЧЭТ",
-            "e": "becuse",
+            "t": "НИЧΣΨ",
+            "e": "because",
             "n": ""
         }
     ],
@@ -4893,73 +4893,345 @@
         }
     ],
     "referential operators": [
-        { "t": "ZО", "e": "zo", "n": "plural (es), slot 1 (top-left)" },
-        { "t": "НИ", "e": "nee", "n": "plural (es), slot 2 (bottom-left)" },
-        { "t": "ШЭ", "e": "she", "n": "plural (es), slot 3 (top-right)" },
-        { "t": "ԸУ", "e": "kroo", "n": "plural (es), slot 4 (bottom-right)" },
-        { "t": "ΔА", "e": "da", "n": "possessive ('s), slot 1 (top-left)" },
-        { "t": "СИ", "e": "see", "n": "possessive ('s), slot 2 (bottom-left)" },
-        { "t": "ԵU", "e": "ju", "n": "possessive ('s), slot 3 (top-right)" },
-        { "t": "ФJ", "e": "ngiy", "n": "possessive ('s), slot 4 (bottom-right)" },
-        { "t": "МА", "e": "ma", "n": "present verb (ing), slot 1 (top-left)" },
-        { "t": "ПЯ", "e": "pay", "n": "present verb (ing), slot 2 (bottom-left)" },
-        { "t": "ЖЭ", "e": "zhe", "n": "present verb (ing), slot 3 (top-right)" },
-        { "t": "ΨЕ", "e": "stow", "n": "present verb (ing), slot 4 (bottom-right)" },
-        { "t": "КО", "e": "ko", "n": "past verb (ed), slot 1 (top-left)" },
-        { "t": "FИ", "e": "ree", "n": "past verb (ed), slot 2 (bottom-left)" },
-        { "t": "ΘЭ", "e": "the", "n": "past verb (ed), slot 3 (top-right)" },
-        { "t": "ЩЕ", "e": "skow", "n": "past verb (ed), slot 4 (bottom-right)" },
-        { "t": "ВА", "e": "va", "n": "future verb (fu), slot 1 (top-left)" },
-        { "t": "VЯ", "e": "fay", "n": "future verb (fu), slot 2 (bottom-left)" },
-        { "t": "ЦЭ", "e": "tse", "n": "future verb (fu), slot 3 (top-right)" },
-        { "t": "ԷJ", "e": "kviy", "n": "future verb (fu), slot 4 (bottom-right)" },
-        { "t": "ГО", "e": "go", "n": "adj/adv modifier (ly), slot 1 (top-left)" },
-        { "t": "ТЯ", "e": "tay", "n": "adj/adv modifier (ly), slot 2 (bottom-left)" },
-        { "t": "ЧՋ", "e": "chi", "n": "adj/adv modifier (ly), slot 3 (top-right)" },
-        { "t": "WЕ", "e": "svow", "n": "adj/adv modifier (ly), slot 4 (bottom-right)" },
-        { "t": "ЬА", "e": "ya", "n": "1sg pronoun (I/me), slot 1 (top-left)" },
-        { "t": "РЯ", "e": "rray", "n": "1sg pronoun (I/me), slot 2 (bottom-left)" },
-        { "t": "DՋ", "e": "dhi", "n": "1sg pronoun (I/me), slot 3 (top-right)" },
-        { "t": "GJ", "e": "ksiy", "n": "1sg pronoun (I/me), slot 4 (bottom-right)" },
-        { "t": "ΛА", "e": "la", "n": "2p pronoun (you), slot 1 (top-left)" },
-        { "t": "НЯ", "e": "nay", "n": "2p pronoun (you), slot 2 (bottom-left)" },
-        { "t": "ΞU", "e": "shchu", "n": "2p pronoun (you), slot 3 (top-right)" },
-        { "t": "რЕ", "e": "grow", "n": "2p pronoun (you), slot 4 (bottom-right)" },
-        { "t": "ΛО", "e": "lo", "n": "1pl pronoun (we/us), slot 1 (top-left)" },
-        { "t": "ТИ", "e": "tee", "n": "1pl pronoun (we/us), slot 2 (bottom-left)" },
-        { "t": "ХЭ", "e": "khe", "n": "1pl pronoun (we/us), slot 3 (top-right)" },
-        { "t": "ЩУ", "e": "skoo", "n": "1pl pronoun (we/us), slot 4 (bottom-right)" },
-        { "t": "МОГ", "e": "mog", "n": "3sg masc pronoun (he/him), slot 1 (top-left)" },
-        { "t": "FИН", "e": "reen", "n": "3sg masc pronoun (he/him), slot 2 (bottom-left)" },
-        { "t": "DЭХ", "e": "dhekh", "n": "3sg masc pronoun (he/him), slot 3 (top-right)" },
-        { "t": "ձЕΨ", "e": "dvowst", "n": "3sg masc pronoun (he/him), slot 4 (bottom-right)" },
-        { "t": "ВАZ", "e": "vaz", "n": "3sg fem pronoun (she/her), slot 1 (top-left)" },
-        { "t": "СИН", "e": "seen", "n": "3sg fem pronoun (she/her), slot 2 (bottom-left)" },
-        { "t": "ԵՋШ", "e": "jish", "n": "3sg fem pronoun (she/her), slot 3 (top-right)" },
-        { "t": "ΨЕФ", "e": "stowng", "n": "3sg fem pronoun (she/her), slot 4 (bottom-right)" },
-        { "t": "ВОΔ", "e": "vod", "n": "3pl pronoun (they/them), slot 1 (top-left)" },
-        { "t": "ТИС", "e": "tees", "n": "3pl pronoun (they/them), slot 2 (bottom-left)" },
-        { "t": "ΞЭΘ", "e": "shcheth", "n": "3pl pronoun (they/them), slot 3 (top-right)" },
-        { "t": "ԸЕձ", "e": "krowdv", "n": "3pl pronoun (they/them), slot 4 (bottom-right)" },
-        { "t": "КОМ", "e": "kom", "n": "3sg neut pronoun (it), slot 1 (top-left)" },
-        { "t": "НИТ", "e": "neet", "n": "3sg neut pronoun (it), slot 2 (bottom-left)" },
-        { "t": "ЧЭΞ", "e": "cheshch", "n": "3sg neut pronoun (it), slot 3 (top-right)" },
-        { "t": "ΨУԷ", "e": "stookv", "n": "3sg neut pronoun (it), slot 4 (bottom-right)" },
-        { "t": "ВАГА", "e": "vaga", "n": "proximal pointer (this), slot 1 (top-left)" },
-        { "t": "НИРЯ", "e": "neerray", "n": "proximal pointer (this), slot 2 (bottom-left)" },
-        { "t": "ЦЭЖЭ", "e": "tsezhe", "n": "proximal pointer (this), slot 3 (top-right)" },
-        { "t": "WЕФЕ", "e": "svowngow", "n": "proximal pointer (this), slot 4 (bottom-right)" },
-        { "t": "МАΔО", "e": "mado", "n": "distal pointer (that), slot 1 (top-left)" },
-        { "t": "СИТЯ", "e": "seetay", "n": "distal pointer (that), slot 2 (bottom-left)" },
-        { "t": "ХЭЧЭ", "e": "kheche", "n": "distal pointer (that), slot 3 (top-right)" },
-        { "t": "ձJრЕ", "e": "dviygrow", "n": "distal pointer (that), slot 4 (bottom-right)" },
-        { "t": "БАZО", "e": "bazo", "n": "proximal location (here), slot 1 (top-left)" },
-        { "t": "FИQЯ", "e": "reeway", "n": "proximal location (here), slot 2 (bottom-left)" },
-        { "t": "ЖЭΞU", "e": "zheshchu", "n": "proximal location (here), slot 3 (top-right)" },
-        { "t": "GЕΨУ", "e": "ksowstoo", "n": "proximal location (here), slot 4 (bottom-right)" },
-        { "t": "ГОΛО", "e": "golo", "n": "distal location (there), slot 1 (top-left)" },
-        { "t": "ТЯРИ", "e": "tayrree", "n": "distal location (there), slot 2 (bottom-left)" },
-        { "t": "ΘЭЖЭ", "e": "thezhe", "n": "distal location (there), slot 3 (top-right)" },
-        { "t": "ЩЕWЕ", "e": "skowsvow", "n": "distal location (there), slot 4 (bottom-right)" }
+        {
+            "t": "ZО",
+            "e": "zo",
+            "n": "plural (es), slot 1 (top-left)"
+        },
+        {
+            "t": "НИ",
+            "e": "nee",
+            "n": "plural (es), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ШЭ",
+            "e": "she",
+            "n": "plural (es), slot 3 (top-right)"
+        },
+        {
+            "t": "ԸУ",
+            "e": "kroo",
+            "n": "plural (es), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ΔА",
+            "e": "da",
+            "n": "possessive ('s), slot 1 (top-left)"
+        },
+        {
+            "t": "СИ",
+            "e": "see",
+            "n": "possessive ('s), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ԵU",
+            "e": "ju",
+            "n": "possessive ('s), slot 3 (top-right)"
+        },
+        {
+            "t": "ФJ",
+            "e": "ngiy",
+            "n": "possessive ('s), slot 4 (bottom-right)"
+        },
+        {
+            "t": "МА",
+            "e": "ma",
+            "n": "present verb (ing), slot 1 (top-left)"
+        },
+        {
+            "t": "ПЯ",
+            "e": "pay",
+            "n": "present verb (ing), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЖЭ",
+            "e": "zhe",
+            "n": "present verb (ing), slot 3 (top-right)"
+        },
+        {
+            "t": "ΨЕ",
+            "e": "stow",
+            "n": "present verb (ing), slot 4 (bottom-right)"
+        },
+        {
+            "t": "КО",
+            "e": "ko",
+            "n": "past verb (ed), slot 1 (top-left)"
+        },
+        {
+            "t": "FИ",
+            "e": "ree",
+            "n": "past verb (ed), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ΘЭ",
+            "e": "the",
+            "n": "past verb (ed), slot 3 (top-right)"
+        },
+        {
+            "t": "ЩЕ",
+            "e": "skow",
+            "n": "past verb (ed), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ВА",
+            "e": "va",
+            "n": "future verb (fu), slot 1 (top-left)"
+        },
+        {
+            "t": "VЯ",
+            "e": "fay",
+            "n": "future verb (fu), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЦЭ",
+            "e": "tse",
+            "n": "future verb (fu), slot 3 (top-right)"
+        },
+        {
+            "t": "ԷJ",
+            "e": "kviy",
+            "n": "future verb (fu), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ГО",
+            "e": "go",
+            "n": "adj/adv modifier (ly), slot 1 (top-left)"
+        },
+        {
+            "t": "ТЯ",
+            "e": "tay",
+            "n": "adj/adv modifier (ly), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЧՋ",
+            "e": "chi",
+            "n": "adj/adv modifier (ly), slot 3 (top-right)"
+        },
+        {
+            "t": "WЕ",
+            "e": "svow",
+            "n": "adj/adv modifier (ly), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ЬА",
+            "e": "ya",
+            "n": "1sg pronoun (I/me), slot 1 (top-left)"
+        },
+        {
+            "t": "РЯ",
+            "e": "rray",
+            "n": "1sg pronoun (I/me), slot 2 (bottom-left)"
+        },
+        {
+            "t": "DՋ",
+            "e": "dhi",
+            "n": "1sg pronoun (I/me), slot 3 (top-right)"
+        },
+        {
+            "t": "GJ",
+            "e": "ksiy",
+            "n": "1sg pronoun (I/me), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ΛА",
+            "e": "la",
+            "n": "2p pronoun (you), slot 1 (top-left)"
+        },
+        {
+            "t": "НЯ",
+            "e": "nay",
+            "n": "2p pronoun (you), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ΞU",
+            "e": "shchu",
+            "n": "2p pronoun (you), slot 3 (top-right)"
+        },
+        {
+            "t": "რЕ",
+            "e": "grow",
+            "n": "2p pronoun (you), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ΛО",
+            "e": "lo",
+            "n": "1pl pronoun (we/us), slot 1 (top-left)"
+        },
+        {
+            "t": "ТИ",
+            "e": "tee",
+            "n": "1pl pronoun (we/us), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ХЭ",
+            "e": "khe",
+            "n": "1pl pronoun (we/us), slot 3 (top-right)"
+        },
+        {
+            "t": "ЩУ",
+            "e": "skoo",
+            "n": "1pl pronoun (we/us), slot 4 (bottom-right)"
+        },
+        {
+            "t": "МОГ",
+            "e": "mog",
+            "n": "3sg masc pronoun (he/him), slot 1 (top-left)"
+        },
+        {
+            "t": "FИН",
+            "e": "reen",
+            "n": "3sg masc pronoun (he/him), slot 2 (bottom-left)"
+        },
+        {
+            "t": "DЭХ",
+            "e": "dhekh",
+            "n": "3sg masc pronoun (he/him), slot 3 (top-right)"
+        },
+        {
+            "t": "ձЕΨ",
+            "e": "dvowst",
+            "n": "3sg masc pronoun (he/him), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ВАZ",
+            "e": "vaz",
+            "n": "3sg fem pronoun (she/her), slot 1 (top-left)"
+        },
+        {
+            "t": "СИН",
+            "e": "seen",
+            "n": "3sg fem pronoun (she/her), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ԵՋШ",
+            "e": "jish",
+            "n": "3sg fem pronoun (she/her), slot 3 (top-right)"
+        },
+        {
+            "t": "ΨЕФ",
+            "e": "stowng",
+            "n": "3sg fem pronoun (she/her), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ВОΔ",
+            "e": "vod",
+            "n": "3pl pronoun (they/them), slot 1 (top-left)"
+        },
+        {
+            "t": "ТИС",
+            "e": "tees",
+            "n": "3pl pronoun (they/them), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ΞЭΘ",
+            "e": "shcheth",
+            "n": "3pl pronoun (they/them), slot 3 (top-right)"
+        },
+        {
+            "t": "ԸЕձ",
+            "e": "krowdv",
+            "n": "3pl pronoun (they/them), slot 4 (bottom-right)"
+        },
+        {
+            "t": "КОМ",
+            "e": "kom",
+            "n": "3sg neut pronoun (it), slot 1 (top-left)"
+        },
+        {
+            "t": "НИТ",
+            "e": "neet",
+            "n": "3sg neut pronoun (it), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЧЭΞ",
+            "e": "cheshch",
+            "n": "3sg neut pronoun (it), slot 3 (top-right)"
+        },
+        {
+            "t": "ΨУԷ",
+            "e": "stookv",
+            "n": "3sg neut pronoun (it), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ВАГА",
+            "e": "vaga",
+            "n": "proximal pointer (this), slot 1 (top-left)"
+        },
+        {
+            "t": "НИРЯ",
+            "e": "neerray",
+            "n": "proximal pointer (this), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЦЭЖЭ",
+            "e": "tsezhe",
+            "n": "proximal pointer (this), slot 3 (top-right)"
+        },
+        {
+            "t": "WЕФЕ",
+            "e": "svowngow",
+            "n": "proximal pointer (this), slot 4 (bottom-right)"
+        },
+        {
+            "t": "МАΔО",
+            "e": "mado",
+            "n": "distal pointer (that), slot 1 (top-left)"
+        },
+        {
+            "t": "СИТЯ",
+            "e": "seetay",
+            "n": "distal pointer (that), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ХЭЧЭ",
+            "e": "kheche",
+            "n": "distal pointer (that), slot 3 (top-right)"
+        },
+        {
+            "t": "ձJრЕ",
+            "e": "dviygrow",
+            "n": "distal pointer (that), slot 4 (bottom-right)"
+        },
+        {
+            "t": "БАZО",
+            "e": "bazo",
+            "n": "proximal location (here), slot 1 (top-left)"
+        },
+        {
+            "t": "FИQЯ",
+            "e": "reeway",
+            "n": "proximal location (here), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ЖЭΞU",
+            "e": "zheshchu",
+            "n": "proximal location (here), slot 3 (top-right)"
+        },
+        {
+            "t": "GЕΨУ",
+            "e": "ksowstoo",
+            "n": "proximal location (here), slot 4 (bottom-right)"
+        },
+        {
+            "t": "ГОΛО",
+            "e": "golo",
+            "n": "distal location (there), slot 1 (top-left)"
+        },
+        {
+            "t": "ТЯРИ",
+            "e": "tayrree",
+            "n": "distal location (there), slot 2 (bottom-left)"
+        },
+        {
+            "t": "ΘЭЖЭ",
+            "e": "thezhe",
+            "n": "distal location (there), slot 3 (top-right)"
+        },
+        {
+            "t": "ЩЕWЕ",
+            "e": "skowsvow",
+            "n": "distal location (there), slot 4 (bottom-right)"
+        }
     ]
 }
