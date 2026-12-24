@@ -800,6 +800,87 @@ class PhysicalKeyFilter(QObject):
                 
         return super().eventFilter(obj, event)
 
+class CoordinateMapWidget(QWidget):
+    MIN_VAL = -32768
+    MAX_VAL = 32767
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.setMinimumHeight(260)
+        self.point = None
+        self.point_label = ""
+
+    def set_point(self, x, y, label=""):
+        self.point = (float(x), float(y))
+        self.point_label = label
+        self.update()
+
+    def clear_point(self):
+        self.point = None
+        self.point_label = ""
+        self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.fillRect(self.rect(), QColor("#2b2b2b"))
+
+        w = self.width()
+        h = self.height()
+        margin_x = 85
+        margin_y = 32
+        plot_size = max(40, min(w - 2 * margin_x, h - 2 * margin_y))
+        left = (w - plot_size) / 2
+        top = (h - plot_size) / 2
+        cx = left + plot_size / 2
+        cy = top + plot_size / 2
+
+        # Outer border
+        painter.setPen(QColor("#555555"))
+        painter.drawRect(int(left), int(top), int(plot_size), int(plot_size))
+
+        # Crosshair axes
+        painter.setPen(QColor("#666666"))
+        painter.drawLine(int(left), int(cy), int(left + plot_size), int(cy))
+        painter.drawLine(int(cx), int(top), int(cx), int(top + plot_size))
+
+        # Axis labels
+        painter.setPen(QColor("#cccccc"))
+        font = QFont("Arial", 10, QFont.Bold)
+        painter.setFont(font)
+        fm = painter.fontMetrics()
+
+        top_text = "engineered"
+        painter.drawText(int(cx - fm.horizontalAdvance(top_text) / 2), int(top - 8), top_text)
+
+        bottom_text = "emergent"
+        painter.drawText(int(cx - fm.horizontalAdvance(bottom_text) / 2), int(top + plot_size + fm.ascent() + 6), bottom_text)
+
+        left_text = "matter"
+        painter.drawText(int(left - fm.horizontalAdvance(left_text) - 8), int(cy + fm.ascent() / 2 - 1), left_text)
+
+        right_text = "information"
+        painter.drawText(int(left + plot_size + 8), int(cy + fm.ascent() / 2 - 1), right_text)
+
+        # Selected point
+        if self.point is not None:
+            px, py = self.point
+            span = float(self.MAX_VAL - self.MIN_VAL)
+            nx = max(0.0, min(1.0, (px - self.MIN_VAL) / span))
+            ny = max(0.0, min(1.0, (self.MAX_VAL - py) / span))
+            dx = left + nx * plot_size
+            dy = top + ny * plot_size
+
+            painter.setBrush(QColor("#4fc3f7"))
+            painter.setPen(QColor("#ffffff"))
+            r = 6
+            painter.drawEllipse(int(dx - r), int(dy - r), r * 2, r * 2)
+
+            if self.point_label:
+                painter.setPen(QColor("#4fc3f7"))
+                painter.setFont(QFont("Arial", 9))
+                painter.drawText(int(dx + 10), int(dy + 4), self.point_label)
+
 class Wordforge(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -907,7 +988,24 @@ class Wordforge(QMainWindow):
         btn_generate.clicked.connect(self.run_generator)
         btn_generate.setStyleSheet("QPushButton { background-color: #0277bd; color: white; padding: 8px; border-radius: 4px; font-weight: bold; } QPushButton:hover { background-color: #039be5; } QPushButton:pressed { background-color: #01579b; }")
         gen_layout.addWidget(btn_generate)
-        forge_layout.addWidget(gen_group)
+        # --- Tool Subtabs (Mapping / Generator) ---
+        self.forge_tool_tabs = QTabWidget()
+
+        mapping_tab = QWidget()
+        mapping_layout = QVBoxLayout(mapping_tab)
+        mapping_layout.setContentsMargins(0, 0, 0, 0)
+        self.coord_map = CoordinateMapWidget()
+        mapping_layout.addWidget(self.coord_map)
+        self.forge_tool_tabs.addTab(mapping_tab, "Mapping")
+
+        gen_tab = QWidget()
+        gen_tab_layout = QVBoxLayout(gen_tab)
+        gen_tab_layout.setContentsMargins(0, 0, 0, 0)
+        gen_tab_layout.addWidget(gen_group)
+        self.forge_tool_tabs.addTab(gen_tab, "Generator")
+
+        self.forge_tool_tabs.setCurrentIndex(0)
+        forge_layout.addWidget(self.forge_tool_tabs)
         forge_layout.addSpacing(10)
 
         # MANUAL ENTRY
@@ -969,6 +1067,8 @@ class Wordforge(QMainWindow):
             
             table.setContextMenuPolicy(Qt.CustomContextMenu)
             table.customContextMenuRequested.connect(lambda pos, t=table, c=category: self.show_table_context_menu(pos, t, c))
+            table.cellClicked.connect(lambda row, col, c=category: self.on_dictionary_row_selected(c, row))
+            table.itemSelectionChanged.connect(lambda t=table, c=category: self.on_dictionary_selection_changed(t, c))
             
             header = table.horizontalHeader()
             header.setSectionResizeMode(0, QHeaderView.ResizeToContents) 
@@ -1444,6 +1544,31 @@ class Wordforge(QMainWindow):
             self.refresh_table(category)
         
         self.update_typer_settings()
+
+    def on_dictionary_selection_changed(self, table, category):
+        row = table.currentRow()
+        if row >= 0:
+            self.on_dictionary_row_selected(category, row)
+
+    def on_dictionary_row_selected(self, category, row):
+        if not hasattr(self, 'coord_map'):
+            return
+        items = self.data.get(category, [])
+        if row < 0 or row >= len(items):
+            self.coord_map.clear_point()
+            return
+        entry = items[row]
+        coords = entry.get("c")
+        if isinstance(coords, (list, tuple)) and len(coords) >= 2:
+            try:
+                x = int(coords[0])
+                y = int(coords[1])
+                label = f"({x}, {y})"
+                self.coord_map.set_point(x, y, label)
+                return
+            except (ValueError, TypeError):
+                pass
+        self.coord_map.clear_point()
 
     def show_table_context_menu(self, pos, table, category):
         row = table.rowAt(pos.y())

@@ -1,0 +1,51 @@
+tezhnor alignment
+
+matter (left): БВГΔZЬКΛМНПРСVТՑFQ
+information (right): ХԵЖЦЧШΞΘDФΨЩWGԸԷრձ
+engineered (top): АЭՋОU
+emergent (bottom): ЯИJЕУ
+neutral (middle): ΣЮ
+
+БВГΔZЬКΛМ                            engineered: АЭՋОU                         ХԵЖЦЧШΞΘD
+АО                                          |                                  ЭՋU      
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+matter: БВГΔZЬКΛМНПРСVТՑFQ <--------neutral: ΣЮ--------> information: ХԵЖЦЧШΞΘDФΨЩWGԸԷრձ
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+                                            |
+НПРСVТՑFQ                                   |                                  ФΨЩWGԸԷრձ
+ЯИ                                    emergent: ЯИJЕУ                          JЕУ      
+
+----------------------------------------------------------------------------------------
+
+shchezheskow alignment
+
+top left:                |   top right:
+consonants: БВГΔZЬКΛМ    |   consonants: ХԵЖЦЧШΞΘD
+vowel: А                 |   vowel: Э
+                         |
+-------------------------|-------------------------
+                         |
+bottom left:             |  bottom right:
+consonants: НПРСVТՑFQ    |  consonants: ФΨЩWGԸԷრձ
+vowel: И                 |  vowel: Е
