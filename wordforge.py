@@ -876,11 +876,6 @@ class CoordinateMapWidget(QWidget):
             r = 6
             painter.drawEllipse(int(dx - r), int(dy - r), r * 2, r * 2)
 
-            if self.point_label:
-                painter.setPen(QColor("#4fc3f7"))
-                painter.setFont(QFont("Arial", 9))
-                painter.drawText(int(dx + 10), int(dy + 4), self.point_label)
-
 class Wordforge(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -996,6 +991,11 @@ class Wordforge(QMainWindow):
         mapping_layout.setContentsMargins(0, 0, 0, 0)
         self.coord_map = CoordinateMapWidget()
         mapping_layout.addWidget(self.coord_map)
+        self.coord_label = QLabel("")
+        self.coord_label.setAlignment(Qt.AlignCenter)
+        self.coord_label.setStyleSheet("color: #4fc3f7; font-size: 13pt; font-weight: bold; padding: 6px; background-color: #2b2b2b;")
+        self.coord_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        mapping_layout.addWidget(self.coord_label)
         self.forge_tool_tabs.addTab(mapping_tab, "Mapping")
 
         gen_tab = QWidget()
@@ -1556,6 +1556,7 @@ class Wordforge(QMainWindow):
         items = self.data.get(category, [])
         if row < 0 or row >= len(items):
             self.coord_map.clear_point()
+            self.coord_label.setText("")
             return
         entry = items[row]
         coords = entry.get("c")
@@ -1563,12 +1564,13 @@ class Wordforge(QMainWindow):
             try:
                 x = int(coords[0])
                 y = int(coords[1])
-                label = f"({x}, {y})"
-                self.coord_map.set_point(x, y, label)
+                self.coord_map.set_point(x, y)
+                self.coord_label.setText(f"[:{coords[0]}::{coords[1]}:]")
                 return
             except (ValueError, TypeError):
                 pass
         self.coord_map.clear_point()
+        self.coord_label.setText("")
 
     def show_table_context_menu(self, pos, table, category):
         row = table.rowAt(pos.y())
