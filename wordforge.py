@@ -876,6 +876,52 @@ class CoordinateMapWidget(QWidget):
             r = 6
             painter.drawEllipse(int(dx - r), int(dy - r), r * 2, r * 2)
 
+class CoordinateLineEdit(QLineEdit):
+    editFinished = Signal(str)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.setAlignment(Qt.AlignCenter)
+        self.setReadOnly(True)
+        self._previous_text = ""
+        self.setStyleSheet("""
+            QLineEdit {
+                color: #4fc3f7;
+                font-size: 13pt;
+                font-weight: bold;
+                padding: 6px;
+                background-color: #2b2b2b;
+                border: 1px solid transparent;
+            }
+            QLineEdit:focus {
+                border: 1px solid #4fc3f7;
+            }
+        """)
+        self.returnPressed.connect(self._commit_edit)
+
+    def mouseDoubleClickEvent(self, event):
+        if self.isReadOnly():
+            self._previous_text = self.text()
+            self.setReadOnly(False)
+            self.selectAll()
+            self.setFocus()
+        else:
+            super().mouseDoubleClickEvent(event)
+
+    def keyPressEvent(self, event):
+        if not self.isReadOnly() and event.key() == Qt.Key_Escape:
+            self.setText(self._previous_text)
+            self.setReadOnly(True)
+            self.clearFocus()
+            return
+        super().keyPressEvent(event)
+
+    def _commit_edit(self):
+        if not self.isReadOnly():
+            self.setReadOnly(True)
+            self.clearFocus()
+            self.editFinished.emit(self.text().strip())
+
 class Wordforge(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -991,10 +1037,8 @@ class Wordforge(QMainWindow):
         mapping_layout.setContentsMargins(0, 0, 0, 0)
         self.coord_map = CoordinateMapWidget()
         mapping_layout.addWidget(self.coord_map)
-        self.coord_label = QLabel("")
-        self.coord_label.setAlignment(Qt.AlignCenter)
-        self.coord_label.setStyleSheet("color: #4fc3f7; font-size: 13pt; font-weight: bold; padding: 6px; background-color: #2b2b2b;")
-        self.coord_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.coord_label = CoordinateLineEdit("")
+        self.coord_label.editFinished.connect(self.save_coordinate_edit)
         mapping_layout.addWidget(self.coord_label)
         self.forge_tool_tabs.addTab(mapping_tab, "Mapping")
 
@@ -1069,6 +1113,7 @@ class Wordforge(QMainWindow):
             table.customContextMenuRequested.connect(lambda pos, t=table, c=category: self.show_table_context_menu(pos, t, c))
             table.cellClicked.connect(lambda row, col, c=category: self.on_dictionary_row_selected(c, row))
             table.itemSelectionChanged.connect(lambda t=table, c=category: self.on_dictionary_selection_changed(t, c))
+            table.itemChanged.connect(lambda item, c=category: self.on_dictionary_item_changed(item, c))
             
             header = table.horizontalHeader()
             header.setSectionResizeMode(0, QHeaderView.ResizeToContents) 
@@ -1553,9 +1598,12 @@ class Wordforge(QMainWindow):
     def on_dictionary_row_selected(self, category, row):
         if not hasattr(self, 'coord_map'):
             return
+        self.selected_category = category
+        self.selected_row = row
         items = self.data.get(category, [])
         if row < 0 or row >= len(items):
             self.coord_map.clear_point()
+            self.coord_label.setReadOnly(True)
             self.coord_label.setText("")
             return
         entry = items[row]
@@ -1565,12 +1613,53 @@ class Wordforge(QMainWindow):
                 x = int(coords[0])
                 y = int(coords[1])
                 self.coord_map.set_point(x, y)
+                self.coord_label.setReadOnly(True)
                 self.coord_label.setText(f"[:{coords[0]}::{coords[1]}:]")
                 return
             except (ValueError, TypeError):
                 pass
         self.coord_map.clear_point()
+        self.coord_label.setReadOnly(True)
         self.coord_label.setText("")
+
+    def on_dictionary_item_changed(self, item, category):
+        col = item.column()
+        row = item.row()
+        key_map = {0: "t", 1: "e", 2: "n"}
+        key = key_map.get(col)
+        if not key:
+            return
+        items = self.data.get(category, [])
+        if 0 <= row < len(items):
+            items[row][key] = item.text().strip()
+            self.save_data()
+
+    def save_coordinate_edit(self, text):
+        category = getattr(self, "selected_category", None)
+        row = getattr(self, "selected_row", -1)
+        if category is None or row < 0:
+            return
+        items = self.data.get(category, [])
+        if row >= len(items):
+            return
+
+        cleaned = text.strip()
+        match = re.fullmatch(r'(-?\d{1,5})(?:,\s*|\s+|::?)(-?\d{1,5})', cleaned)
+        if match:
+            x_str, y_str = match.group(1), match.group(2)
+            x = int(x_str)
+            y = int(y_str)
+            if CoordinateMapWidget.MIN_VAL <= x <= CoordinateMapWidget.MAX_VAL and CoordinateMapWidget.MIN_VAL <= y <= CoordinateMapWidget.MAX_VAL:
+                x_str = f"-{abs(x):05d}" if x < 0 else f"{x:05d}"
+                y_str = f"-{abs(y):05d}" if y < 0 else f"{y:05d}"
+                items[row]["c"] = [x_str, y_str]
+                self.save_data()
+                self.coord_map.set_point(x, y)
+                self.coord_label.setText(f"[:{x_str}::{y_str}:]")
+                return
+
+        # Restore previous valid display if invalid input
+        self.on_dictionary_row_selected(category, row)
 
     def show_table_context_menu(self, pos, table, category):
         row = table.rowAt(pos.y())
@@ -1768,19 +1857,16 @@ class Wordforge(QMainWindow):
     def refresh_table(self, category):
         table = self.tables[category]
         items = self.data[category]
+        table.blockSignals(True)
         table.setRowCount(0)
         self.stats_label.setText(f"Total Words: {sum(len(v) for v in self.data.values())}")
         
         for r, item in enumerate(items):
             table.insertRow(r)
             lore_word_raw = item.get('t', '')
-            label = QLabel(lore_word_raw)
-            label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
-            label.setMinimumWidth(150)
-            
-            label.setFont(QFont("Noto Sans", 10)) 
-            
-            table.setCellWidget(r, 0, label)
+            word_item = QTableWidgetItem(lore_word_raw)
+            word_item.setFont(QFont("Noto Sans", 10))
+            table.setItem(r, 0, word_item)
             
             english_item = QTableWidgetItem(item.get('e', ''))
             english_item.setFont(QFont("Arial", 11))
@@ -1804,6 +1890,7 @@ class Wordforge(QMainWindow):
             layout.setAlignment(Qt.AlignCenter)
             layout.addWidget(del_btn)
             table.setCellWidget(r, 3, container)
+        table.blockSignals(False)
 
     def change_unicode_font(self, font_name):
         self.update_typer_settings(new_font=font_name)
