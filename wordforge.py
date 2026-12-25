@@ -2109,81 +2109,99 @@ class Wordforge(QMainWindow):
             for item in self.data[category]:
                 eng_definitions = item.get("e", "").strip().lower()
                 conlang_word = item.get("t", "").strip()
-                
+                coords = item.get("c")
+
                 if eng_definitions and conlang_word:
                     for sub_word in eng_definitions.split('/'):
                         clean_eng_word = sub_word.strip()
                         if clean_eng_word:
                             if clean_eng_word not in eng_to_lore:
                                 eng_to_lore[clean_eng_word] = []
-                            if conlang_word not in eng_to_lore[clean_eng_word]:
-                                eng_to_lore[clean_eng_word].append(conlang_word)
+                            entry_pair = (conlang_word, coords)
+                            if entry_pair not in eng_to_lore[clean_eng_word]:
+                                eng_to_lore[clean_eng_word].append(entry_pair)
+
+        ending_map = self._build_word_ending_map()
+        sorted_suffixes = sorted(ending_map.keys(), key=len, reverse=True)
 
         IGNORED_WORDS = {"a", "an", "the"}
 
         english_text = self.english_input.toPlainText()
         current_tezhnor_text = self.typer_input.toPlainText()
-        
+
         eng_tokens = [t for t in re.split(SYMBOL_REGEX_PATTERN, english_text) if t]
         tezhnor_tokens = [t for t in re.split(SYMBOL_REGEX_PATTERN, current_tezhnor_text) if t]
-        
-        tezhnor_words = [t for t in tezhnor_tokens if not t.isspace() and t != "<---->" and t not in TYPER_CHAR_TO_SYMBOL_NAME]
-        
+
+        tezhnor_words = [
+            t for t in tezhnor_tokens
+            if not t.isspace() and t != "<---->" and t not in TYPER_CHAR_TO_SYMBOL_NAME
+        ]
+
         translated_tokens = []
         word_index = 0
-        
+
         for token in eng_tokens:
             if token == "<---->":
                 translated_tokens.append("<---->")
                 continue
-                
+
             if token.isspace():
                 translated_tokens.append(token)
                 continue
-                
+
             if token in TYPER_CHAR_TO_SYMBOL_NAME:
                 translated_tokens.append(token)
                 continue
-                
+
             word = token.lower()
-            
+
             if word in IGNORED_WORDS:
-                continue 
-                
-            if word in eng_to_lore:
-                options = eng_to_lore[word]
-                
-                if word_index < len(tezhnor_words):
-                    existing_choice = tezhnor_words[word_index]
-                    if existing_choice in options:
-                        chosen_word = existing_choice
+                continue
+
+            options = []
+            stem, suffixes = self._split_word_and_suffixes(word, eng_to_lore, sorted_suffixes)
+
+            if stem is not None:
+                for cw, coords in eng_to_lore[stem]:
+                    if suffixes:
+                        quad = self._get_quadrant(coords)
+                        aligned_endings = "".join(
+                            ending_map[s].get(quad, "") for s in suffixes
+                        )
+                        full_word = cw + aligned_endings
                     else:
-                        chosen_word = "/".join(options)
+                        full_word = cw
+
+                    if full_word not in options:
+                        options.append(full_word)
+
+            if options:
+                if word_index < len(tezhnor_words) and tezhnor_words[word_index] in options:
+                    chosen_word = tezhnor_words[word_index]
                 else:
                     chosen_word = "/".join(options)
-                    
                 translated_tokens.append(chosen_word)
             else:
                 translated_tokens.append("<---->")
-                
+
             word_index += 1
 
         translated_text = "".join(translated_tokens)
         translated_text = re.sub(r'[ \t]+', ' ', translated_text).strip()
 
         # Update Uppercase Typer
-        self.typer_input.blockSignals(True) 
+        self.typer_input.blockSignals(True)
         self.typer_input.setText(translated_text)
         self.typer_input.apply_block_formatting()
         self.typer_input.blockSignals(False)
-        
+
         # Update Bitmap Displays
         display_text = self.typer_input.toPlainText().replace("<---->", "[]")
         self.typer_bottom.set_text(display_text)
 
         if hasattr(self, 'translate_tezhnor_to_shchezheskow'):
             self.translate_tezhnor_to_shchezheskow()
-            
+
         if hasattr(self, 'update_active_word_panel'):
             self.update_active_word_panel()
 
@@ -2317,6 +2335,81 @@ class Wordforge(QMainWindow):
             else:
                 result += char.lower()
         return result
+    
+    def _get_quadrant(self, coords):
+        """Returns (is_x_positive, is_y_positive) from a [x, y] coord pair, or None."""
+        if not isinstance(coords, (list, tuple)) or len(coords) < 2:
+            return None
+        try:
+            x = int(coords[0])
+            y = int(coords[1])
+            return (x >= 0, y >= 0)
+        except (ValueError, TypeError):
+            return None
+
+    def _build_word_ending_map(self):
+        """
+        Builds a lookup: { english_suffix: { (x>=0, y>=0): tezhnor_ending } }
+        from 'referential word ending sets' and 'referential word endings'.
+        """
+        source = self.data
+        if "referential word ending sets" not in source and os.path.exists("operators.json"):
+            try:
+                with open("operators.json", "r", encoding="utf-8") as f:
+                    source = json.load(f)
+            except Exception:
+                return {}
+
+        # Map each individual Tezhnor ending to its quadrant via its "c" alignment
+        ending_quadrants = {}
+        for item in source.get("referential word endings", []):
+            t_ending = item.get("t", "").strip()
+            quad = self._get_quadrant(item.get("c"))
+            if t_ending and quad is not None:
+                ending_quadrants[t_ending] = quad
+
+        # Fallback slot order if an individual ending isn't in "referential word endings"
+        slot_order = [(False, True), (False, False), (True, True), (True, False)]
+
+        ending_map = {}
+        for item in source.get("referential word ending sets", []):
+            eng_suffixes = item.get("e", "").strip().lower()
+            t_options = [opt.strip() for opt in item.get("t", "").split("/") if opt.strip()]
+            if not eng_suffixes or not t_options:
+                continue
+
+            quad_to_ending = {}
+            for idx, t_opt in enumerate(t_options):
+                quad = ending_quadrants.get(t_opt)
+                if quad is None and idx < len(slot_order):
+                    quad = slot_order[idx]
+                if quad is not None:
+                    quad_to_ending[quad] = t_opt
+
+            for suffix in eng_suffixes.split("/"):
+                clean_suffix = suffix.strip()
+                if clean_suffix:
+                    ending_map[clean_suffix] = quad_to_ending
+
+        return ending_map
+
+    def _split_word_and_suffixes(self, word, eng_to_lore, sorted_suffixes):
+        """
+        Recursively strips stacked suffixes from the end of `word` until a
+        dictionary root is found. Returns (stem, [suffix1, suffix2, ...]) or (None, []).
+        """
+        if word in eng_to_lore:
+            return word, []
+
+        for suffix in sorted_suffixes:
+            if word.endswith(suffix) and len(word) > len(suffix):
+                stem, prev_suffixes = self._split_word_and_suffixes(
+                    word[:-len(suffix)], eng_to_lore, sorted_suffixes
+                )
+                if stem is not None:
+                    return stem, prev_suffixes + [suffix]
+
+        return None, []
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
