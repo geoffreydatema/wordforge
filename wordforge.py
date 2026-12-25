@@ -902,24 +902,31 @@ class CoordinateMapWidget(QWidget):
 
         # Alphabet grid inside quadrants
         half = plot_size / 2
+        pad_x = 4   # horizontal inset from quadrant edges
+        pad_y = 4   # vertical inset from quadrant edges
+        inner_w = max(1.0, half - 2 * pad_x)
+        inner_h = max(1.0, half - 2 * pad_y)
+
         quadrant_layouts = [
-            (left, top, ["АО", "БВГΔZЬКΛМ"]),      # top-left
-            (cx, top,   ["ЭՋU", "ХԵЖЦЧШΞΘD"]),     # top-right
-            (left, cy,  ["НПРСVТՑFQ", "ЯИ"]),      # bottom-left
-            (cx, cy,    ["ФΨЩWGԸԷრձ", "JЕУ"]),     # bottom-right
+            (left, top, ["БВГΔZЬКΛМ", "НПРСVТՑFQ", "АЭՋОU"]),     # top-left
+            (cx, top,   ["ХԵЖЦЧШΞΘD", "ФΨЩWGԸԷრձ", "АЭՋОU"]),     # top-right
+            (left, cy,  ["БВГΔZЬКΛМ", "НПРСVТՑFQ", "ЯИJЕУ"]),     # bottom-left
+            (cx, cy,    ["ХԵЖЦЧШΞΘD", "ФΨЩWGԸԷრձ", "ЯИJЕУ"]),     # bottom-right
         ]
         painter.setPen(QColor("#555555"))
         painter.setFont(QFont("Noto Sans", 8))
         q_fm = painter.fontMetrics()
         for qx, qy, row_strings in quadrant_layouts:
             num_rows = len(row_strings)
-            row_h = half / num_rows
+            row_h = inner_h / num_rows
+            start_x = qx + pad_x
+            start_y = qy + pad_y
             for r_idx, row_str in enumerate(row_strings):
                 num_cols = len(row_str)
-                col_w = half / num_cols
+                col_w = inner_w / num_cols
                 for c_idx, ch in enumerate(row_str):
-                    tx = qx + c_idx * col_w + (col_w - q_fm.horizontalAdvance(ch)) / 2
-                    ty = qy + r_idx * row_h + (row_h + q_fm.ascent()) / 2 - 1
+                    tx = start_x + c_idx * col_w + (col_w - q_fm.horizontalAdvance(ch)) / 2
+                    ty = start_y + r_idx * row_h + (row_h + q_fm.ascent()) / 2 - 1
                     painter.drawText(int(tx), int(ty), ch)
 
         # Outer border

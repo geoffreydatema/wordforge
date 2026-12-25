@@ -579,12 +579,12 @@
             ]
         },
         {
-            "t": "ԸЭХ",
+            "t": "ԸИХ",
             "e": "time",
             "n": "a quantity or interval of time",
             "c": [
-                "27802",
-                "01985"
+                "25816",
+                "-25486"
             ]
         },
         {
@@ -597,74 +597,130 @@
             ]
         },
         {
-            "t": "ԸЭ",
+            "t": "ԸΣΨ",
             "e": "time",
-            "n": "a time of day, specified numerically to any level of precision"
+            "n": "a time of day, specified numerically to any level of precision",
+            "c": [
+                "13901",
+                "10591"
+            ]
         },
         {
-            "t": "ΔАWАТ",
+            "t": "ΔАWАΞ",
             "e": "date",
-            "n": "the full date including year, month, and day"
+            "n": "the full date including year, month, and day",
+            "c": [
+                "06950",
+                "11915"
+            ]
         },
         {
-            "t": "СУКОС",
+            "t": "ВУКО",
             "e": "small",
-            "n": ""
+            "n": "",
+            "c": [
+                "-03310",
+                "-04634"
+            ]
         },
         {
             "t": "АРЖЭНИЬА",
             "e": "action",
-            "n": ""
+            "n": "",
+            "c": [
+                "-08275",
+                "-02979"
+            ]
         },
         {
             "t": "ЬΣZ",
             "e": "thing/object",
-            "n": "an arbitrary physical object"
+            "n": "an arbitrary physical object",
+            "c": [
+                "-26418",
+                "-03924"
+            ]
         },
         {
-            "t": "МАΨРОΔ",
+            "t": "АХΣЧЭ",
             "e": "matter/affair",
-            "n": ""
+            "n": "",
+            "c": [
+                "07612",
+                "09598"
+            ]
         },
         {
-            "t": "КОΛОВА",
+            "t": "ЩОШО",
             "e": "word",
-            "n": ""
+            "n": "",
+            "c": [
+                "+21765",
+                "+18049"
+            ]
         },
         {
-            "t": "ВОΛОШ",
+            "t": "ВΣΛО",
             "e": "big/large",
-            "n": ""
+            "n": "",
+            "c": [
+                "-08606",
+                "-05296"
+            ]
         },
         {
-            "t": "ХJΨА",
+            "t": "ХJТЭ",
             "e": "fast/quick",
-            "n": "a fast action or event"
+            "n": "a fast action or event",
+            "c": [
+                "03309",
+                "06950"
+            ]
         },
         {
             "t": "WUЧ",
             "e": "bad",
-            "n": ""
+            "n": "",
+            "c": [
+                "05957",
+                "20190"
+            ]
         },
         {
-            "t": "СОТА",
+            "t": "ХΣԵ",
             "e": "good",
-            "n": ""
+            "n": "",
+            "c": [
+                "08274",
+                "-13902"
+            ]
         },
         {
             "t": "ΔРАНОГЭ",
             "e": "drink/beverage",
-            "n": ""
+            "n": "",
+            "c": [
+                "-14233",
+                "-11585"
+            ]
         },
         {
             "t": "ԸЭЖНА",
             "e": "krezhna",
-            "n": "the most common and widely used currency across the known worlds"
+            "n": "the most common and widely used currency across the known worlds",
+            "c": [
+                "06950",
+                "14232"
+            ]
         },
         {
-            "t": "JТА",
+            "t": "РՋԵА",
             "e": "person",
-            "n": "a sentient humanoid"
+            "n": "a sentient humanoid",
+            "c": [
+                "-05958",
+                "07943"
+            ]
         },
         {
             "t": "VУΨАРА",
